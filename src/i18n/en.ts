@@ -256,6 +256,11 @@ export const en = {
   about_limits: "Aegis is a self-control tool, not a lock against a determined owner: anyone can disable or remove an extension from chrome://extensions. Absolute Mode raises the bar for impulsive decisions, not for sabotage.",
   about_version: "Version {v}",
   about_source: "Open source",
+  about_feedback_title: "Feedback",
+  about_feedback: "Ordreth's apps are made for our own use and shared as they are: no roadmap and no promised dates. Feedback and problem reports go to contact@ordreth.com; we read every message and fix what we can.",
+  about_feedback_email: "Write to contact@ordreth.com",
+  about_feedback_issue: "Report a problem on GitHub",
+  about_website: "Website",
 
   bk_title: "Access restricted",
   bk_message: "Aegis is protecting your focus session.",

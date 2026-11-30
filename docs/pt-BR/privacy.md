@@ -1,13 +1,13 @@
 ---
 title: "Política de privacidade"
 description: "O que o Aegis processa, o que ele guarda e por que nada sai do dispositivo."
-group: "Reference"
-order: 4
+group: "Legal"
+order: 6
 source: "PRIVACY.md"
-source_hash: "80493bbca0d4860233cc491c01920794241151e5053ad313d1ff398ed7d8e025"
+source_hash: "de7125e44de2e7c99495a7379e58fe0dcda38ccca27bfab41c1ec9b8cc2e4167"
 ---
 
-_Última atualização: 2026-11-09_
+_Última atualização: 2026-11-30_
 
 O Aegis Blocker não coleta, transmite, vende nem compartilha dados. Não tem servidores nem análise de uso.
 
@@ -29,6 +29,12 @@ só acontecem quando você clica neles (ou quando você ativou o redirecionament
 (guarda seus dados localmente), `alarms` (horários, fim da trava, desbloqueios temporários) e acesso a sites
 http(s) (exigido pelo navegador para os redirecionamentos e para ler o endereço das abas abertas).
 
+**Links de contato.** A página Sobre da extensão tem links para um e-mail a contact@ordreth.com, para a página
+de issues no GitHub e para o site. Eles abrem no seu programa de e-mail ou numa nova aba só quando você clica
+neles; o próprio Aegis não envia nada.
+
 **Contato.** Escreva para contact@ordreth.com, visite https://ordreth.com/apps/aegis/ ou abra uma issue em
 https://github.com/ordreth/aegis-blocker. Para vulnerabilidades, use o relato privado descrito em
 SECURITY.md.
+
+Esta política está publicada em https://ordreth.com/apps/aegis/privacy.

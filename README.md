@@ -117,3 +117,9 @@ Store listing texts and ready-made images live in [`store-assets/`](store-assets
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Contact
+
+Feedback, questions and problem reports go to contact@ordreth.com (or **About → Feedback** in the
+extension). Bugs can also be reported as GitHub issues; security problems privately, as described in
+[SECURITY.md](SECURITY.md). Website: https://ordreth.com/apps/aegis/

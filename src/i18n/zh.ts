@@ -258,6 +258,11 @@ export const zh: Messages = {
   about_limits: "Aegis 是自我控制工具，而不是防范决心十足的主人的锁：任何人都可以在 chrome://extensions 中停用或移除扩展。绝对模式能阻止冲动的决定，但无法阻止蓄意破坏。",
   about_version: "版本 {v}",
   about_source: "开源",
+  about_feedback_title: "反馈",
+  about_feedback: "Ordreth 的应用是为我们自己使用而做的，按原样分享：没有路线图，也不承诺日期。反馈和问题报告请发送至 contact@ordreth.com；我们会阅读每一封邮件，并尽力修复问题。",
+  about_feedback_email: "写信至 contact@ordreth.com",
+  about_feedback_issue: "在 GitHub 上报告问题",
+  about_website: "网站",
 
   bk_title: "访问受限",
   bk_message: "Aegis 正在保护你的专注时间。",

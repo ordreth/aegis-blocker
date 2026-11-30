@@ -4,7 +4,8 @@
 
 Please report security issues privately through GitHub's
 [private vulnerability reporting](https://github.com/ordreth/aegis-blocker/security/advisories/new)
-rather than a public issue. You can expect an acknowledgement within a few days.
+rather than a public issue. You can expect an acknowledgement within a few days. If you cannot use
+GitHub, write to contact@ordreth.com instead, with "security" in the subject.
 
 ## Threat model
 

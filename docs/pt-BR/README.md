@@ -12,6 +12,9 @@ copies them as they are with `pnpm sync:aegis` and never edits them; ordreth-ops
   `pnpm i18n:check` fails when the English page has changed since.
 - After bringing a translation up to date, run `pnpm i18n:stamp aegis/<slug>` in the website: it writes the new
   `source_hash` into this file and into the website's copy. Then commit it here.
-- Links point to the website's routes (`/apps/aegis/docs/<slug>`): these pages are read there.
-- A page without a file here (the license) is shown in English, with a notice.
+- Links point to the website's routes: `/apps/aegis/<slug>` for the legal pages (privacy, terms, security),
+  `/apps/aegis/docs/<slug>` for the others. These pages are read there.
+- `terms.md` keeps the MIT License in English, unchanged, under a short summary: the English text is the
+  license.
+- A page without a file here is shown in English, with a notice.
 - This README is not a page; the sync skips it.

@@ -89,5 +89,11 @@ conseguem fazer requisições de rede. Tudo fica no seu dispositivo. Código abe
   read the address (and title) of open tabs so rules also apply to pages already open and to in-site
   navigation. No page content is read and no scripts are injected.
 - **Remote code:** none.
-- **Data usage:** none collected; nothing is transmitted. Privacy policy: `PRIVACY.md`
-  (https://github.com/ordreth/aegis-blocker/blob/main/PRIVACY.md).
+- **Data usage:** none collected; nothing is transmitted.
+- **Privacy policy URL:** https://ordreth.com/apps/aegis/privacy (the website's copy of `PRIVACY.md`).
+
+## Chrome Web Store: store listing fields
+
+- **Homepage URL:** https://ordreth.com/apps/aegis/
+- **Support URL:** https://github.com/ordreth/aegis-blocker/issues
+- **Contact e-mail:** contact@ordreth.com

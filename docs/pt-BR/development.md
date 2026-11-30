@@ -2,7 +2,7 @@
 title: "Desenvolvimento"
 description: "Os comandos, a stack e a organização do código-fonte."
 group: "Project"
-order: 6
+order: 4
 source: "README.md"
 source_hash: "0452dbb28f655bcd7b79ff48724d628fdb4f9a355265a0cec73626dc5a18549c"
 ---

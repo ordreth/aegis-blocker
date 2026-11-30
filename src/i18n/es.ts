@@ -258,6 +258,11 @@ export const es: Messages = {
   about_limits: "Aegis es una herramienta de autocontrol, no un candado contra un dueño decidido: cualquiera puede desactivar o quitar una extensión desde chrome://extensions. El Modo Absoluto frena las decisiones impulsivas, no el sabotaje.",
   about_version: "Versión {v}",
   about_source: "Código abierto",
+  about_feedback_title: "Comentarios",
+  about_feedback: "Las apps de Ordreth están hechas para nuestro propio uso y se comparten tal como son: sin hoja de ruta y sin fechas prometidas. Los comentarios y los informes de problemas van a contact@ordreth.com; leemos todos los mensajes y corregimos lo que podemos.",
+  about_feedback_email: "Escribir a contact@ordreth.com",
+  about_feedback_issue: "Informar de un problema en GitHub",
+  about_website: "Sitio web",
 
   bk_title: "Acceso restringido",
   bk_message: "Aegis está protegiendo tu sesión de concentración.",

@@ -2,10 +2,16 @@
 title: "Changelog"
 description: "O que muda para quem usa, versão por versão."
 group: "Project"
-order: 7
+order: 5
 source: "CHANGELOG.md"
-source_hash: "1e5d8fb2d6623ea16d2e86f28f3dfc65a2295e5a7b8a1a601d7a837c8384da5e"
+source_hash: "d05725dfc0a0986d27d20e2f359b7ac0653d68941da29f231a96c74aa556a8da"
 ---
+
+## 2.0.2
+
+- O Sobre ganhou uma seção de sugestões e problemas: escreva para contact@ordreth.com ou relate um problema
+  no GitHub. Ela também tem um link para o site.
+- A política de privacidade está publicada em https://ordreth.com/apps/aegis/privacy.
 
 ## 2.0.1
 

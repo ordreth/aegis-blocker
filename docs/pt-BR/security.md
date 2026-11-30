@@ -1,17 +1,18 @@
 ---
 title: "Segurança"
 description: "Como relatar uma vulnerabilidade, o modelo de ameaças, seus limites e o reforço da versão 2."
-group: "Reference"
-order: 5
+group: "Legal"
+order: 8
 source: "SECURITY.md"
-source_hash: "6c10fc5d7b0e18ed0cc15f3ddffd018475291ef84264420a1913febe0443cb16"
+source_hash: "41c53e0443bbff44890dc3e65d5d30aedb02da1dcfc2906197e7bad546209632"
 ---
 
 ## Relatar uma vulnerabilidade
 
 Relate problemas de segurança em privado, pelo
 [relato privado de vulnerabilidades](https://github.com/ordreth/aegis-blocker/security/advisories/new) do GitHub,
-e não por uma issue pública. Você pode esperar uma confirmação em poucos dias.
+e não por uma issue pública. Você pode esperar uma confirmação em poucos dias. Se não puder usar o
+GitHub, escreva para contact@ordreth.com, com "security" no assunto.
 
 ## Modelo de ameaças
 

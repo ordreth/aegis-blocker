@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2
+
+- About has a Feedback section: write to contact@ordreth.com or report a problem on GitHub. It also links
+  to the website.
+- The privacy policy is published at https://ordreth.com/apps/aegis/privacy.
+
 ## 2.0.1
 
 - Contact email (contact@ordreth.com) and website (https://ordreth.com/apps/aegis/) corrected.
