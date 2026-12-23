@@ -67,9 +67,7 @@ export async function migrate(): Promise<boolean> {
     const settings: Partial<Settings> = {
       confirmDelete: old.doubleCheckDelete,
       lockHours: old.absoluteModeDurationHours,
-      ...(old.theme === "light" || old.theme === "dark" || old.theme === "system"
-        ? { theme: old.theme }
-        : {}),
+      ...(old.theme === "light" || old.theme === "dark" || old.theme === "system" ? { theme: old.theme } : {}),
       language: old.language ? (LANG[old.language] ?? "system") : "system",
     };
     await setSettings(sanitizeSettings(settings));

@@ -6,9 +6,7 @@ export const MAX_PATTERN_LENGTH = 200;
 const MAX_MATCH_URL = 2048;
 const MAX_MATCH_TITLE = 300;
 
-export type ParseResult =
-  | { ok: true; kind: RuleKind; pattern: string }
-  | { ok: false; reason: ErrorCode };
+export type ParseResult = { ok: true; kind: RuleKind; pattern: string } | { ok: false; reason: ErrorCode };
 
 const fail = (reason: ErrorCode): ParseResult => ({ ok: false, reason });
 
@@ -42,11 +40,9 @@ function splitHostPath(raw: string): HostPath | null {
   } catch {
     return null;
   }
-  if (!(HOST_RE.test(host) || host === "localhost" || IPV4_RE.test(host)))
-    return null;
+  if (!(HOST_RE.test(host) || host === "localhost" || IPV4_RE.test(host))) return null;
   if (path.startsWith("?") || path.startsWith("/?")) path = "";
-  if (path.length > 1 && path.endsWith("/") && !path.endsWith("*/"))
-    path = path.replace(/\/+$/, "");
+  if (path.length > 1 && path.endsWith("/") && !path.endsWith("*/")) path = path.replace(/\/+$/, "");
   if (path === "/") path = "";
   return { host, path };
 }
@@ -105,7 +101,7 @@ const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?:^|[^\ud800-\udbff]
 function parseKeyword(input: string): ParseResult {
   // Lower-cased first: a few letters grow when folded, and the limit applies to what is stored.
   const kw = input.trim().replace(/\s+/g, " ").toLowerCase();
-  // eslint-disable-next-line no-control-regex
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are what is refused
   if (/[\u0000-\u001f]/.test(kw)) return fail("invalid");
   // Half of a surrogate pair cannot be percent-encoded for the URL form of the keyword.
   if (LONE_SURROGATE.test(kw)) return fail("invalid");
@@ -123,8 +119,7 @@ function parseHostPath(input: string, wanted?: "domain" | "path"): ParseResult {
   const hp = splitHostPath(input);
   if (!hp) return fail("invalid_host");
   if (hp.path && !PATH_RE.test(hp.path)) return fail("invalid");
-  if (wanted === "domain" || !hp.path)
-    return { ok: true, kind: "domain", pattern: hp.host };
+  if (wanted === "domain" || !hp.path) return { ok: true, kind: "domain", pattern: hp.host };
   return { ok: true, kind: "path", pattern: hp.host + hp.path };
 }
 
@@ -158,9 +153,7 @@ export function parseAs(kind: RuleKind, raw: string, stored = false): ParseResul
     case "path": {
       const r = parseHostPath(raw);
       if (!r.ok) return r;
-      return kind === "domain" && r.kind === "path"
-        ? fail("invalid")
-        : { ok: true, kind: r.kind, pattern: r.pattern };
+      return kind === "domain" && r.kind === "path" ? fail("invalid") : { ok: true, kind: r.kind, pattern: r.pattern };
     }
     default:
       return fail("invalid");
@@ -169,12 +162,7 @@ export function parseAs(kind: RuleKind, raw: string, stored = false): ParseResul
 
 function keywordSource(kw: string): string {
   const variants = new Set([kw, encodeURIComponent(kw).toLowerCase()]);
-  const parts = [...variants].map((v) =>
-    v
-      .split(/ |%20/)
-      .map(escapeRe)
-      .join("(?:[+ _.-]|%20)+"),
-  );
+  const parts = [...variants].map((v) => v.split(/ |%20/).map(escapeRe).join("(?:[+ _.-]|%20)+"));
   return parts.length === 1 ? (parts[0] ?? "") : `(?:${parts.join("|")})`;
 }
 
@@ -235,21 +223,16 @@ function test(src: string, text: string): boolean {
  * characters with a meaning in URLs (`%2F`, `%3F`, `%25`...) are left alone.
  */
 const PLAIN_ESCAPE = /%(?:3[0-9]|[46][1-9a-f]|[57][0-9a]|2[de]|5f|7e)/gi;
-const unescapePlain = (url: string) =>
-  url.replace(PLAIN_ESCAPE, (m) => String.fromCharCode(parseInt(m.slice(1), 16)));
+const unescapePlain = (url: string) => url.replace(PLAIN_ESCAPE, (m) => String.fromCharCode(parseInt(m.slice(1), 16)));
 
 export interface MatchContext {
   url?: string | undefined;
   title?: string | undefined;
 }
 
-export function ruleMatches(
-  rule: Pick<Rule, "kind" | "pattern" | "scopes">,
-  ctx: MatchContext,
-): boolean {
+export function ruleMatches(rule: Pick<Rule, "kind" | "pattern" | "scopes">, ctx: MatchContext): boolean {
   const src = urlSource(rule);
-  const scopes: RuleScope[] =
-    rule.kind === "domain" || rule.kind === "path" ? ["url"] : rule.scopes;
+  const scopes: RuleScope[] = rule.kind === "domain" || rule.kind === "path" ? ["url"] : rule.scopes;
   if (scopes.includes("url") && ctx.url && /^https?:\/\//i.test(ctx.url)) {
     const url = ctx.url.slice(0, MAX_MATCH_URL);
     if (test(src, url)) return true;

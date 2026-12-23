@@ -1,10 +1,11 @@
 /**
  * End-to-end tests that drive the real popup and dashboard the way a person would,
- * in a real Chromium-based browser.   pnpm build && pnpm test:e2e
+ * in a real Chromium-based browser.   pnpm build && pnpm test:extension
  */
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
-import { createServer, type Server } from "node:http";
+
 import { rmSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { api, launch } from "./browser";
 
 let server: Server;
@@ -121,7 +122,8 @@ test("dashboard: a password puts everything behind the lock screen", async () =>
 
 test("designer: an uploaded background reaches the block page and leftovers are deleted", async () => {
   const page = await open("options.html#blockpage");
-  const upload = (name: string) => page.setInputFiles('input[type="file"]', { name, mimeType: "image/png", buffer: PNG });
+  const upload = (name: string) =>
+    page.setInputFiles('input[type="file"]', { name, mimeType: "image/png", buffer: PNG });
   const removeFile = page.getByRole("button", { name: "Remove file" });
 
   await upload("first.png");
@@ -147,7 +149,10 @@ test("designer: an uploaded background reaches the block page and leftovers are 
 test("dashboard: Absolute Mode takes away the ways to undo a rule", async () => {
   const page = await open("options.html#security");
   await page.getByRole("button", { name: "Activate Absolute Mode" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: /^Lock for/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Lock for/ })
+    .click();
   await expect(page.getByText(/Absolute Mode is active/).first()).toBeVisible();
 
   await page.goto(`chrome-extension://${extId}/options.html#rules`);
@@ -156,9 +161,18 @@ test("dashboard: Absolute Mode takes away the ways to undo a rule", async () => 
 
   const rules = (await api<{ rules: { id: string }[] }>(page, { t: "state" })).data?.rules ?? [];
   expect(rules).toHaveLength(1);
-  expect(await api(page, { t: "rule.remove", id: rules[0]?.id })).toMatchObject({ ok: false, error: { code: "locked" } });
-  expect(await api(page, { t: "auth.disable", password: PASSWORD })).toMatchObject({ ok: false, error: { code: "locked" } });
-  expect(await api(page, { t: "auth.recover", code: "AAAA-BBBB-CCCC-DDDD" })).toMatchObject({ ok: false, error: { code: "locked" } });
+  expect(await api(page, { t: "rule.remove", id: rules[0]?.id })).toMatchObject({
+    ok: false,
+    error: { code: "locked" },
+  });
+  expect(await api(page, { t: "auth.disable", password: PASSWORD })).toMatchObject({
+    ok: false,
+    error: { code: "locked" },
+  });
+  expect(await api(page, { t: "auth.recover", code: "AAAA-BBBB-CCCC-DDDD" })).toMatchObject({
+    ok: false,
+    error: { code: "locked" },
+  });
 
   await visitBlockedSite();
 });

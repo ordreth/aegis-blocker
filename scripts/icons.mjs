@@ -1,7 +1,8 @@
 // Renders the icon into the PNG sizes used by the manifest and the store.
 // Toolbar sizes (16/32) use a simplified drawing: the rivets and serpents turn to noise that small.
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const full = readFileSync("scripts/assets/icon.svg");
 const small = readFileSync("scripts/assets/icon-small.svg");

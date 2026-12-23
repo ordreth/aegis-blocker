@@ -1,6 +1,15 @@
 // Renders the real UI (React components + the block page renderer) to static HTML
 // for the Chrome Web Store screenshots. Run with:  pnpm assets
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { it, vi } from "vitest";
@@ -20,22 +29,98 @@ const call = (req: { t: keyof typeof handlers } & Record<string, unknown>) =>
 
 const svgUri = (svg: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 const BG = {
-  aurora: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><filter id="b"><feGaussianBlur stdDeviation="90"/></filter></defs><rect width="1600" height="1000" fill="#0b1020"/><g filter="url(#b)"><circle cx="300" cy="250" r="330" fill="#5b4bff"/><circle cx="1250" cy="200" r="280" fill="#d99543"/><circle cx="900" cy="820" r="360" fill="#18a0c9"/></g></svg>`),
-  mountains: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16324a"/><stop offset="1" stop-color="#e9b872"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#s)"/><circle cx="1180" cy="330" r="90" fill="#fff3d6" opacity=".9"/><path d="M0 760 330 430 560 640 820 360 1120 700 1360 520 1600 760V1000H0z" fill="#0f2233"/><path d="M0 860 260 650 520 820 840 600 1180 850 1420 700 1600 860V1000H0z" fill="#081521"/></svg>`),
-  waves: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#2a1220"/><path d="M0 600C300 500 500 720 800 620S1300 480 1600 600V1000H0z" fill="#fb7185" opacity=".55"/><path d="M0 720C260 640 520 820 820 730S1320 620 1600 720V1000H0z" fill="#f59e0b" opacity=".5"/><path d="M0 840C300 780 560 900 860 840S1340 760 1600 840V1000H0z" fill="#7c3aed" opacity=".6"/></svg>`),
+  aurora: svgUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><filter id="b"><feGaussianBlur stdDeviation="90"/></filter></defs><rect width="1600" height="1000" fill="#0b1020"/><g filter="url(#b)"><circle cx="300" cy="250" r="330" fill="#5b4bff"/><circle cx="1250" cy="200" r="280" fill="#d99543"/><circle cx="900" cy="820" r="360" fill="#18a0c9"/></g></svg>`,
+  ),
+  mountains: svgUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16324a"/><stop offset="1" stop-color="#e9b872"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#s)"/><circle cx="1180" cy="330" r="90" fill="#fff3d6" opacity=".9"/><path d="M0 760 330 430 560 640 820 360 1120 700 1360 520 1600 760V1000H0z" fill="#0f2233"/><path d="M0 860 260 650 520 820 840 600 1180 850 1420 700 1600 860V1000H0z" fill="#081521"/></svg>`,
+  ),
+  waves: svgUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#2a1220"/><path d="M0 600C300 500 500 720 800 620S1300 480 1600 600V1000H0z" fill="#fb7185" opacity=".55"/><path d="M0 720C260 640 520 820 820 730S1320 620 1600 720V1000H0z" fill="#f59e0b" opacity=".5"/><path d="M0 840C300 780 560 900 860 840S1340 760 1600 840V1000H0z" fill="#7c3aed" opacity=".6"/></svg>`,
+  ),
 };
 
-const img = (overlay: number, blur = 0): BlockPageConfig["background"] => ({ kind: "image", mediaId: "x", overlay, blur });
+const img = (overlay: number, blur = 0): BlockPageConfig["background"] => ({
+  kind: "image",
+  mediaId: "x",
+  overlay,
+  blur,
+});
 const none: BlockPageConfig["background"] = { kind: "none", mediaId: null, overlay: 0, blur: 0 };
 
 const GALLERY: Record<string, { cfg: Partial<BlockPageConfig>; media?: string }> = {
   aegis: { cfg: { theme: "aegis", layout: "card", icon: "shield", background: img(45) }, media: BG.aurora },
-  midnight: { cfg: { theme: "midnight", layout: "center", icon: "eye", title: "Eyes on the goal", message: "Your future self is cheering for you.", background: img(30, 2) }, media: BG.aurora },
-  paper: { cfg: { theme: "paper", layout: "split", font: "serif", icon: "leaf", title: "Breathe. Back to the page.", message: "The feed will still be there when you are done.", background: none, buttons: [{ label: "Open my study notes", url: "https://example.com/notes" }, { label: "Pomodoro", url: "https://example.com/timer" }] } },
-  forest: { cfg: { theme: "forest", layout: "card", shape: "pill", icon: "leaf", title: "Stay in the flow", background: img(50, 1) }, media: BG.mountains },
-  ocean: { cfg: { theme: "ocean", layout: "center", icon: "lock", title: "Deep work in progress", message: "Absolute Mode is protecting this session.", background: none } },
-  sunset: { cfg: { theme: "sunset", layout: "split", icon: "flame", title: "Not now.", message: "Finish what you started.", background: img(20) }, media: BG.waves },
-  mono: { cfg: { theme: "mono", layout: "card", shape: "sharp", font: "mono", icon: "none", title: "BLOCKED", message: "Get back to work.", showQuote: false, background: none } },
+  midnight: {
+    cfg: {
+      theme: "midnight",
+      layout: "center",
+      icon: "eye",
+      title: "Eyes on the goal",
+      message: "Your future self is cheering for you.",
+      background: img(30, 2),
+    },
+    media: BG.aurora,
+  },
+  paper: {
+    cfg: {
+      theme: "paper",
+      layout: "split",
+      font: "serif",
+      icon: "leaf",
+      title: "Breathe. Back to the page.",
+      message: "The feed will still be there when you are done.",
+      background: none,
+      buttons: [
+        { label: "Open my study notes", url: "https://example.com/notes" },
+        { label: "Pomodoro", url: "https://example.com/timer" },
+      ],
+    },
+  },
+  forest: {
+    cfg: {
+      theme: "forest",
+      layout: "card",
+      shape: "pill",
+      icon: "leaf",
+      title: "Stay in the flow",
+      background: img(50, 1),
+    },
+    media: BG.mountains,
+  },
+  ocean: {
+    cfg: {
+      theme: "ocean",
+      layout: "center",
+      icon: "lock",
+      title: "Deep work in progress",
+      message: "Absolute Mode is protecting this session.",
+      background: none,
+    },
+  },
+  sunset: {
+    cfg: {
+      theme: "sunset",
+      layout: "split",
+      icon: "flame",
+      title: "Not now.",
+      message: "Finish what you started.",
+      background: img(20),
+    },
+    media: BG.waves,
+  },
+  mono: {
+    cfg: {
+      theme: "mono",
+      layout: "card",
+      shape: "sharp",
+      font: "mono",
+      icon: "none",
+      title: "BLOCKED",
+      message: "Get back to work.",
+      showQuote: false,
+      background: none,
+    },
+  },
 };
 
 function findCss(): string {
@@ -118,7 +203,11 @@ it("builds the store scenes", async () => {
   write(
     "screenshots__06-your-block-page",
     await blockHtml(
-      { ...hero.cfg, title: "Back to what matters", buttons: [{ label: "Open my study notes", url: "https://example.com/notes" }] },
+      {
+        ...hero.cfg,
+        title: "Back to what matters",
+        buttons: [{ label: "Open my study notes", url: "https://example.com/notes" }],
+      },
       BG.aurora,
     ),
     1280,

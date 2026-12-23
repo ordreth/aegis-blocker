@@ -43,8 +43,8 @@ type Node =
 const DIGIT = [48, 57];
 const WORD = [48, 57, 65, 90, 95, 95, 97, 122];
 const SPACE = [
-  9, 13, 32, 32, 0xa0, 0xa0, 0x1680, 0x1680, 0x2000, 0x200a, 0x2028, 0x2029, 0x202f, 0x202f, 0x205f, 0x205f,
-  0x3000, 0x3000, 0xfeff, 0xfeff,
+  9, 13, 32, 32, 0xa0, 0xa0, 0x1680, 0x1680, 0x2000, 0x200a, 0x2028, 0x2029, 0x202f, 0x202f, 0x205f, 0x205f, 0x3000,
+  0x3000, 0xfeff, 0xfeff,
 ];
 const NEWLINE = [10, 10, 13, 13, 0x2028, 0x2029];
 
@@ -308,7 +308,10 @@ function build(root: Node): Matcher {
       case "alt": {
         const exits: number[] = [];
         n.items.forEach((item, k) => {
-          if (k === n.items.length - 1) return gen(item);
+          if (k === n.items.length - 1) {
+            gen(item);
+            return;
+          }
           const split = emit(SPLIT);
           x[split] = op.length;
           gen(item);

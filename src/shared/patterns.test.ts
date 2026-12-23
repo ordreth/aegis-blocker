@@ -74,11 +74,7 @@ describe("parseAs", () => {
 describe("ruleMatches", () => {
   it("domain rules cover subdomains but not look-alikes", () => {
     const r = rule("domain", "reddit.com");
-    for (const u of [
-      "https://reddit.com",
-      "https://old.reddit.com/r/a",
-      "http://www.reddit.com:443/x?y#z",
-    ])
+    for (const u of ["https://reddit.com", "https://old.reddit.com/r/a", "http://www.reddit.com:443/x?y#z"])
       expect(ruleMatches(r, { url: u })).toBe(true);
     for (const u of [
       "https://notreddit.com/",

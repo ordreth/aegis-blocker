@@ -35,7 +35,8 @@ describe("linear matcher", () => {
       ["\\Bb", "ab b"],
       ["a.c", "a\nc"],
     ];
-    for (const [src, text] of cases) expect(matches(src, text), `${src} on ${JSON.stringify(text)}`).toBe(new RegExp(src, "i").test(text));
+    for (const [src, text] of cases)
+      expect(matches(src, text), `${src} on ${JSON.stringify(text)}`).toBe(new RegExp(src, "i").test(text));
   });
 
   it("agrees with RegExp on generated patterns", () => {
@@ -47,9 +48,39 @@ describe("linear matcher", () => {
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
-    const pick = <T,>(list: readonly T[]): T => list[Math.floor(rand() * list.length)] as T;
-    const plain = ["a", "b", "c", "A", "1", "_", "/", " ", "-", "é", "\\.", "\\/", ".", "\\d", "\\w", "\\s", "\\D", "\\W", "\\S",
-      "[ab]", "[^a]", "[a-c]", "[^\\d/]", "[\\w-]", "[A-B1]", "{", "}", "]", "\\t", "\\x61"] as const;
+    const pick = <T>(list: readonly T[]): T => list[Math.floor(rand() * list.length)] as T;
+    const plain = [
+      "a",
+      "b",
+      "c",
+      "A",
+      "1",
+      "_",
+      "/",
+      " ",
+      "-",
+      "é",
+      "\\.",
+      "\\/",
+      ".",
+      "\\d",
+      "\\w",
+      "\\s",
+      "\\D",
+      "\\W",
+      "\\S",
+      "[ab]",
+      "[^a]",
+      "[a-c]",
+      "[^\\d/]",
+      "[\\w-]",
+      "[A-B1]",
+      "{",
+      "}",
+      "]",
+      "\\t",
+      "\\x61",
+    ] as const;
     const anchors = ["^", "$", "\\b", "\\B"] as const;
     const quantifiers = ["", "", "", "", "*", "+", "?", "{2}", "{1,2}", "{0,}", "{2,}", "*?", "+?", "??"] as const;
     const sequence = (depth: number): string => {
@@ -88,7 +119,22 @@ describe("linear matcher", () => {
   });
 
   it("refuses what it cannot reproduce faithfully", () => {
-    for (const src of ["(?=a)", "(?!a)", "(?<=a)b", "(?<n>a)", "(a)\\1", "\\p{L}", "\\k", "a{2000}", "(", "a)", "[a", "*a", "\\", "(?i:a)"])
+    for (const src of [
+      "(?=a)",
+      "(?!a)",
+      "(?<=a)b",
+      "(?<n>a)",
+      "(a)\\1",
+      "\\p{L}",
+      "\\k",
+      "a{2000}",
+      "(",
+      "a)",
+      "[a",
+      "*a",
+      "\\",
+      "(?i:a)",
+    ])
       expect(compile(src), src).toBeNull();
     expect(compile("a{1000}".repeat(30))).toBeNull(); // would need a huge program
   });

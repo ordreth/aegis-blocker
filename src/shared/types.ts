@@ -42,15 +42,7 @@ export interface LockState {
   until: number;
 }
 
-export type BlockTheme =
-  | "aegis"
-  | "midnight"
-  | "paper"
-  | "forest"
-  | "ocean"
-  | "sunset"
-  | "mono"
-  | "custom";
+export type BlockTheme = "aegis" | "midnight" | "paper" | "forest" | "ocean" | "sunset" | "mono" | "custom";
 
 export interface BlockPageConfig {
   title: string;

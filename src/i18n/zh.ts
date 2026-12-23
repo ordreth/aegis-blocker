@@ -126,8 +126,10 @@ export const zh: Messages = {
   lock_enable: "启用绝对模式",
   lock_extend: "延长锁定",
   lock_confirm_title: "启用绝对模式？",
-  lock_confirm_desc: "接下来的 {duration} 内，你将无法移除、编辑或暂停规则，无法更改锁定设置，也无法使用恢复代码。此操作不可撤销。",
-  lock_note: "提示：请在 chrome://extensions 中为 Aegis 开启“在无痕模式下启用”，以覆盖隐私窗口。任何扩展都无法阻止自己被停用或卸载。",
+  lock_confirm_desc:
+    "接下来的 {duration} 内，你将无法移除、编辑或暂停规则，无法更改锁定设置，也无法使用恢复代码。此操作不可撤销。",
+  lock_note:
+    "提示：请在 chrome://extensions 中为 Aegis 开启“在无痕模式下启用”，以覆盖隐私窗口。任何扩展都无法阻止自己被停用或卸载。",
   lock_duration: "锁定时长",
   lock_confirm: "锁定 {duration}",
   unit_m: "分钟",
@@ -253,13 +255,16 @@ export const zh: Messages = {
 
   about_title: "关于",
   about_privacy_title: "天生注重隐私",
-  about_privacy: "Aegis 没有服务器、没有统计分析、没有远程代码。它的页面甚至不允许发起网络请求，你的所有设置只保存在此浏览器中。",
+  about_privacy:
+    "Aegis 没有服务器、没有统计分析、没有远程代码。它的页面甚至不允许发起网络请求，你的所有设置只保存在此浏览器中。",
   about_limits_title: "Aegis 做不到的事",
-  about_limits: "Aegis 是自我控制工具，而不是防范决心十足的主人的锁：任何人都可以在 chrome://extensions 中停用或移除扩展。绝对模式能阻止冲动的决定，但无法阻止蓄意破坏。",
+  about_limits:
+    "Aegis 是自我控制工具，而不是防范决心十足的主人的锁：任何人都可以在 chrome://extensions 中停用或移除扩展。绝对模式能阻止冲动的决定，但无法阻止蓄意破坏。",
   about_version: "版本 {v}",
   about_source: "开源",
   about_feedback_title: "反馈",
-  about_feedback: "Ordreth 的应用是为我们自己使用而做的，按原样分享：没有路线图，也不承诺日期。反馈和问题报告请发送至 contact@ordreth.com；我们会阅读每一封邮件，并尽力修复问题。",
+  about_feedback:
+    "Ordreth 的应用是为我们自己使用而做的，按原样分享：没有路线图，也不承诺日期。反馈和问题报告请发送至 contact@ordreth.com；我们会阅读每一封邮件，并尽力修复问题。",
   about_feedback_email: "写信至 contact@ordreth.com",
   about_feedback_issue: "在 GitHub 上报告问题",
   about_website: "网站",

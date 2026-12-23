@@ -1,9 +1,9 @@
+import type { Locale, Settings } from "@/shared/types";
 import { de } from "./de";
 import { en, type MessageKey, type Messages } from "./en";
 import { es } from "./es";
 import { pt } from "./pt";
 import { zh } from "./zh";
-import type { Locale, Settings } from "@/shared/types";
 
 export type { MessageKey };
 

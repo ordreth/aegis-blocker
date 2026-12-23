@@ -3,9 +3,9 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handlers } from "@/background/handlers";
-import { AegisError } from "@/shared/messages";
 import { PopupApp } from "@/popup/App";
-import { installChrome, type ChromeMock } from "@/test/chrome-mock";
+import { AegisError } from "@/shared/messages";
+import { type ChromeMock, installChrome } from "@/test/chrome-mock";
 import { PacksPanel } from "./PacksPanel";
 import { AegisProvider } from "./store";
 

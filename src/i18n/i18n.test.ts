@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { createT, formatDuration, resolveLocale } from "./index";
-import { en } from "./en";
 import { de } from "./de";
+import { en } from "./en";
 import { es } from "./es";
+import { createT, formatDuration, resolveLocale } from "./index";
 import { pt } from "./pt";
 import { zh } from "./zh";
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+const placeholders = (s: string) =>
+  [...s.matchAll(/\{(\w+)\}/g)]
+    .map((m) => m[1])
+    .sort()
+    .join(",");
 
 describe("catalogues", () => {
   for (const [name, dict] of Object.entries({ pt, es, de, zh })) {

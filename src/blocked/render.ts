@@ -1,8 +1,8 @@
 import type { MessageKey, TFunction } from "@/i18n";
 import { formatDuration } from "@/i18n";
-import { isHttpUrl } from "@/shared/patterns";
 import { getMedia } from "@/shared/media";
 import type { BlockedInfo } from "@/shared/messages";
+import { isHttpUrl } from "@/shared/patterns";
 import type { BlockPageConfig } from "@/shared/types";
 
 export interface RenderContext {
@@ -21,16 +21,17 @@ const SVG = "http://www.w3.org/2000/svg";
 const ICONS: Record<Exclude<BlockPageConfig["icon"], "none">, string[]> = {
   shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10", "M12 8v4", "M12 16h.01"],
   lock: ["M7 11V7a5 5 0 0 1 10 0v4", "M5 11h14v10H5z", "M12 15v2"],
-  flame: ["M8.500 14.500A2.500 2.500 0 0 0 11 12c0-1.400-.5-2-1-3-1.070-2.140-.22-4.050 2-6 .5 2.500 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.43-2.290 1-3a2.500 2.500 0 0 0 2.500 2.500z"],
-  leaf: ["M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.480 19 2c1 2 2 4.180 2 8 0 5.500-4.780 10-10 10Z", "M2 21c0-3 1.850-5.360 5.080-6C9.500 14.520 12 13 13 12"],
+  flame: [
+    "M8.500 14.500A2.500 2.500 0 0 0 11 12c0-1.400-.5-2-1-3-1.070-2.140-.22-4.050 2-6 .5 2.500 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.43-2.290 1-3a2.500 2.500 0 0 0 2.500 2.500z",
+  ],
+  leaf: [
+    "M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.480 19 2c1 2 2 4.180 2 8 0 5.500-4.780 10-10 10Z",
+    "M2 21c0-3 1.850-5.360 5.080-6C9.500 14.520 12 13 13 12",
+  ],
   eye: ["M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],
 };
 
-const el = <K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  cls?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] => {
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
   if (text !== undefined) n.textContent = text;
@@ -211,5 +212,7 @@ export async function renderBlockPage(
   stage.append(panel);
   root.append(stage);
 
-  return () => cleanups.forEach((fn) => fn());
+  return () => {
+    for (const fn of cleanups) fn();
+  };
 }

@@ -34,7 +34,16 @@ for (const [name, [w, h]] of Object.entries(sizes)) {
   const raw = join(work, `${name}.png`);
   const res = spawnSync(
     firefox,
-    ["--headless", "--no-remote", "--profile", mkdtempSync(join(work, "p-")), "--screenshot", raw, `--window-size=${w},${h}`, `file://${join(BUILD, name + ".html")}`],
+    [
+      "--headless",
+      "--no-remote",
+      "--profile",
+      mkdtempSync(join(work, "p-")),
+      "--screenshot",
+      raw,
+      `--window-size=${w},${h}`,
+      `file://${join(BUILD, name + ".html")}`,
+    ],
     { encoding: "utf8", timeout: 90_000, env: { ...process.env, MOZ_DISABLE_CONTENT_SANDBOX: "1" } },
   );
   try {

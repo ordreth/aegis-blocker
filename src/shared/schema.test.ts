@@ -26,7 +26,9 @@ describe("sanitizeRules", () => {
     const rules = sanitizeRules(JSON.parse('[{"kind":"domain","pattern":"a.com","__proto__":{"x":1}}]'));
     expect(({} as Record<string, unknown>).x).toBeUndefined();
     expect(rules).toHaveLength(1);
-    expect(sanitizeRules(Array.from({ length: 5000 }, (_, i) => ({ kind: "domain", pattern: `s${i}.com` })))).toHaveLength(900);
+    expect(
+      sanitizeRules(Array.from({ length: 5000 }, (_, i) => ({ kind: "domain", pattern: `s${i}.com` }))),
+    ).toHaveLength(900);
   });
 });
 
@@ -71,7 +73,11 @@ describe("import / export", () => {
   });
   it("accepts the legacy v1 format", () => {
     const back = parseImport(
-      JSON.stringify([{ urlPattern: "twitter.com", matchType: "contains" }, { urlPattern: "youtube.com/shorts" }, { nope: 1 }]),
+      JSON.stringify([
+        { urlPattern: "twitter.com", matchType: "contains" },
+        { urlPattern: "youtube.com/shorts" },
+        { nope: 1 },
+      ]),
     );
     expect(back?.rules.map((r) => `${r.kind}:${r.pattern}`)).toEqual(["domain:twitter.com", "path:youtube.com/shorts"]);
     expect(back?.skipped).toBe(1);

@@ -1,14 +1,15 @@
 /**
  * End-to-end tests against the real built extension in a real Chromium-based browser.
  *
- *   pnpm build && pnpm test:e2e
+ *   pnpm build && pnpm test:extension
  *
- * Set AEGIS_CHROME to a Chrome/Chromium binary if it is not on PATH. Chrome >= 137
+ * Set AEGIS_CHROME to use another Chrome/Chromium than Playwright's. Chrome >= 137
  * only loads unpacked extensions from the command line with the feature flag below.
  */
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
-import { createServer, type Server } from "node:http";
+
 import { rmSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { api, launch } from "./browser";
 
 let server: Server;
@@ -51,7 +52,9 @@ test.describe.configure({ mode: "serial" });
 test("blocks a path but lets an allowed path through", async () => {
   const admin = await extensionPage();
   expect((await api(admin, { t: "rule.add", input: { kind: "domain", pattern: "localhost" } })).ok).toBe(true);
-  expect((await api(admin, { t: "rule.add", input: { kind: "path", pattern: "localhost/study", mode: "allow" } })).ok).toBe(true);
+  expect(
+    (await api(admin, { t: "rule.add", input: { kind: "path", pattern: "localhost/study", mode: "allow" } })).ok,
+  ).toBe(true);
 
   const page = await context.newPage();
   await page.goto(`${origin}/study/notes`);
@@ -110,7 +113,9 @@ test("an escaped spelling of a blocked page or word is still blocked", async () 
 
 test("regex rules block the addresses they match and nothing else", async () => {
   const admin = await extensionPage();
-  expect((await api(admin, { t: "rule.add", input: { kind: "regex", pattern: "media/(clips|reels)/\\d+" } })).ok).toBe(true);
+  expect((await api(admin, { t: "rule.add", input: { kind: "regex", pattern: "media/(clips|reels)/\\d+" } })).ok).toBe(
+    true,
+  );
 
   const fine = await context.newPage();
   await fine.goto(`${other}/media/reels/latest`);
@@ -124,8 +129,12 @@ test("regex rules block the addresses they match and nothing else", async () => 
 
 test("the snooze button unblocks the address, and is left out for a page blocked by its title", async () => {
   const admin = await extensionPage();
-  expect((await api(admin, { t: "settings.set", patch: { snooze: { enabled: true, waitSeconds: 5, minutes: 1 } } })).ok).toBe(true);
-  expect((await api(admin, { t: "rule.add", input: { kind: "keyword", pattern: "quiet reading", scopes: ["title"] } })).ok).toBe(true);
+  expect(
+    (await api(admin, { t: "settings.set", patch: { snooze: { enabled: true, waitSeconds: 5, minutes: 1 } } })).ok,
+  ).toBe(true);
+  expect(
+    (await api(admin, { t: "rule.add", input: { kind: "keyword", pattern: "quiet reading", scopes: ["title"] } })).ok,
+  ).toBe(true);
 
   // blocked for its title only: there is no address to snooze, so no button
   const titled = await context.newPage();
@@ -148,7 +157,10 @@ test("the snooze button unblocks the address, and is left out for a page blocked
 test("a rule too large for the browser's filter is still enforced and costs the others nothing", async () => {
   const admin = await extensionPage();
   const word = "漫".repeat(150); // 1350 characters once percent-encoded
-  const added = await api<{ n: number }>(admin, { t: "rule.add", input: { kind: "keyword", pattern: word, scopes: ["url"] } });
+  const added = await api<{ n: number }>(admin, {
+    t: "rule.add",
+    input: { kind: "keyword", pattern: word, scopes: ["url"] },
+  });
   expect(added.ok).toBe(true);
 
   const dynamic = await admin.evaluate(() => chrome.declarativeNetRequest.getDynamicRules());
@@ -176,8 +188,13 @@ test("Absolute Mode refuses removal and reverts storage tampering", async () => 
   expect(rules.length).toBeGreaterThan(2);
 
   expect((await api(admin, { t: "lock.enable", hours: 1 })).ok).toBe(true);
-  expect(await api(admin, { t: "rule.remove", id: rules[0]?.id })).toMatchObject({ ok: false, error: { code: "locked" } });
-  expect(await api(admin, { t: "rule.add", input: { kind: "domain", pattern: "ok.example", mode: "allow" } })).toMatchObject({ ok: false });
+  expect(await api(admin, { t: "rule.remove", id: rules[0]?.id })).toMatchObject({
+    ok: false,
+    error: { code: "locked" },
+  });
+  expect(
+    await api(admin, { t: "rule.add", input: { kind: "domain", pattern: "ok.example", mode: "allow" } }),
+  ).toMatchObject({ ok: false });
 
   // the snooze granted in the earlier test ends with the lock
   const snoozed = await context.newPage();
@@ -187,7 +204,9 @@ test("Absolute Mode refuses removal and reverts storage tampering", async () => 
   // someone edits storage behind the service worker's back (e.g. from DevTools)
   await admin.evaluate(() => chrome.storage.local.set({ "aegis:rules": [] }));
   await expect
-    .poll(async () => ((await api<{ rules: unknown[] }>(admin, { t: "state" })).data?.rules ?? []).length, { timeout: 15_000 })
+    .poll(async () => ((await api<{ rules: unknown[] }>(admin, { t: "state" })).data?.rules ?? []).length, {
+      timeout: 15_000,
+    })
     .toBe(rules.length);
 
   // UI: no delete buttons while locked
@@ -198,7 +217,14 @@ test("Absolute Mode refuses removal and reverts storage tampering", async () => 
 test("the block page follows the owner's customization", async () => {
   const admin = await extensionPage();
   const state = await api<{ blockPage: object }>(admin, { t: "state" });
-  const config = { ...state.data?.blockPage, title: "Study time", message: "Back to the books.", layout: "center", theme: "forest", icon: "leaf" };
+  const config = {
+    ...state.data?.blockPage,
+    title: "Study time",
+    message: "Back to the books.",
+    layout: "center",
+    theme: "forest",
+    icon: "leaf",
+  };
   expect((await api(admin, { t: "blockpage.set", config })).ok).toBe(true);
 
   const page = await context.newPage();
@@ -254,7 +280,10 @@ test("a v1 profile is migrated when the worker next starts", async () => {
             id: 77,
             priority: 1,
             action: { type: "block" as chrome.declarativeNetRequest.RuleActionType },
-            condition: { urlFilter: "legacy-leftover", resourceTypes: ["main_frame" as chrome.declarativeNetRequest.ResourceType] },
+            condition: {
+              urlFilter: "legacy-leftover",
+              resourceTypes: ["main_frame" as chrome.declarativeNetRequest.ResourceType],
+            },
           },
         ],
       });
@@ -283,7 +312,9 @@ test("a v1 profile is migrated when the worker next starts", async () => {
 
     const open = await state();
     expect(open?.rules?.map((r) => `${r.kind}:${r.pattern}`)).toEqual(["domain:localhost", "keyword:doomscroll"]);
-    const ids = await page.evaluate(async () => (await chrome.declarativeNetRequest.getDynamicRules()).map((r) => r.id));
+    const ids = await page.evaluate(async () =>
+      (await chrome.declarativeNetRequest.getDynamicRules()).map((r) => r.id),
+    );
     expect(ids.sort((a, b) => a - b)).toEqual([1, 2]); // the leftover rule is gone
 
     const blocked = await v1.context.newPage();

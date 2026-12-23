@@ -1,13 +1,12 @@
 import { AegisError, type Reply, type Request } from "@/shared/messages";
-import { handlers, KNOWN } from "./handlers";
 import { checkTab, enforceGuard, isAegisAlarm, syncAll } from "./engine";
+import { handlers, KNOWN } from "./handlers";
 import { migrate } from "./migrate";
 import { K } from "./state";
 import { createTabPacer } from "./tab-check";
 
 const isTrustedSender = (sender: chrome.runtime.MessageSender) =>
-  sender.id === chrome.runtime.id &&
-  (!sender.url || sender.url.startsWith(chrome.runtime.getURL("")));
+  sender.id === chrome.runtime.id && (!sender.url || sender.url.startsWith(chrome.runtime.getURL("")));
 
 // Storage is brought up to date before anything reads it. Doing this on every
 // start of the worker (not only on install) picks up a migration that was
@@ -54,9 +53,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 // cannot see (titles, single-page-app navigations). The tab is read again at
 // check time so the decision is always about what it shows now.
 const pacer = createTabPacer((tabId) => {
-  void ready
-    .then(() => chrome.tabs.get(tabId))
-    .then(checkTab, () => undefined /* the tab is gone */);
+  void ready.then(() => chrome.tabs.get(tabId)).then(checkTab, () => undefined /* the tab is gone */);
 });
 
 chrome.tabs.onUpdated.addListener((id, change) => {

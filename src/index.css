@@ -22,39 +22,39 @@ body,
 
   --radius: 0.625rem;
 
-  --aegis-neutral-50: #F5F7FA;
-  --aegis-neutral-100: #E2E8F0;
-  --aegis-neutral-200: #CBD5E1;
-  --aegis-neutral-400: #94A3B8;
-  --aegis-neutral-500: #5D7CA6;
-  --aegis-neutral-600: #404B59;
-  --aegis-neutral-700: #33394D;
+  --aegis-neutral-50: #f5f7fa;
+  --aegis-neutral-100: #e2e8f0;
+  --aegis-neutral-200: #cbd5e1;
+  --aegis-neutral-400: #94a3b8;
+  --aegis-neutral-500: #5d7ca6;
+  --aegis-neutral-600: #404b59;
+  --aegis-neutral-700: #33394d;
   --aegis-neutral-800: #252940;
-  --aegis-neutral-900: #171C26;
+  --aegis-neutral-900: #171c26;
 
-  --aegis-neutral-925: #12151A;
+  --aegis-neutral-925: #12151a;
 
-  --aegis-neutral-950: #0D0D0D;
+  --aegis-neutral-950: #0d0d0d;
 
-  --aegis-brand-400: #EBB673;
-  --aegis-brand-500: #D99543;
-  --aegis-brand-600: #D97E4A;
-  --aegis-brand-900: #4A2B15;
+  --aegis-brand-400: #ebb673;
+  --aegis-brand-500: #d99543;
+  --aegis-brand-600: #d97e4a;
+  --aegis-brand-900: #4a2b15;
 
-  --aegis-danger-500: #8C0712;
-  --aegis-danger-900: #400A14;
+  --aegis-danger-500: #8c0712;
+  --aegis-danger-900: #400a14;
 
   --background: var(--aegis-neutral-50);
   --foreground: var(--aegis-neutral-950);
 
-  --card: #FFFFFF;
+  --card: #ffffff;
   --card-foreground: var(--aegis-neutral-950);
 
-  --popover: #FFFFFF;
+  --popover: #ffffff;
   --popover-foreground: var(--aegis-neutral-950);
 
   --primary: var(--aegis-brand-600);
-  --primary-foreground: #FFFFFF;
+  --primary-foreground: #ffffff;
 
   --secondary: var(--aegis-neutral-100);
   --secondary-foreground: var(--aegis-neutral-900);
@@ -82,7 +82,7 @@ body,
   --sidebar: var(--aegis-neutral-50);
   --sidebar-foreground: var(--aegis-neutral-950);
   --sidebar-primary: var(--aegis-brand-600);
-  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--aegis-neutral-100);
   --sidebar-accent-foreground: var(--aegis-neutral-900);
   --sidebar-border: var(--aegis-neutral-200);
@@ -135,28 +135,27 @@ body,
   --sidebar-border: var(--aegis-neutral-800);
   --sidebar-ring: var(--aegis-brand-500);
 
-  --aegis-neutral-50: #F5F7FA;
-  --aegis-neutral-100: #E2E8F0;
-  --aegis-neutral-200: #CBD5E1;
-  --aegis-neutral-400: #94A3B8;
-  --aegis-neutral-500: #5D7CA6;
-  --aegis-neutral-600: #404B59;
-  --aegis-neutral-700: #33394D;
+  --aegis-neutral-50: #f5f7fa;
+  --aegis-neutral-100: #e2e8f0;
+  --aegis-neutral-200: #cbd5e1;
+  --aegis-neutral-400: #94a3b8;
+  --aegis-neutral-500: #5d7ca6;
+  --aegis-neutral-600: #404b59;
+  --aegis-neutral-700: #33394d;
   --aegis-neutral-800: #252940;
-  --aegis-neutral-900: #171C26;
+  --aegis-neutral-900: #171c26;
 
-  --aegis-neutral-925: #12151A;
+  --aegis-neutral-925: #12151a;
 
-  --aegis-neutral-950: #0D0D0D;
+  --aegis-neutral-950: #0d0d0d;
 
-  --aegis-brand-400: #EBB673;
-  --aegis-brand-500: #D99543;
-  --aegis-brand-600: #D97E4A;
-  --aegis-brand-900: #4A2B15;
+  --aegis-brand-400: #ebb673;
+  --aegis-brand-500: #d99543;
+  --aegis-brand-600: #d97e4a;
+  --aegis-brand-900: #4a2b15;
 
-  --aegis-danger-500: #8C0712;
-  --aegis-danger-900: #400A14;
-
+  --aegis-danger-500: #8c0712;
+  --aegis-danger-900: #400a14;
 }
 
 @theme inline {
@@ -234,9 +233,10 @@ body,
   scrollbar-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent) transparent;
 }
 
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

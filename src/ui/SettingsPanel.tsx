@@ -1,10 +1,4 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { formatDuration, LANGUAGE_NAMES } from "@/i18n";
@@ -58,11 +52,7 @@ export function SettingsPanel() {
 
       <Section title={t("lock_title")}>
         <Field label={t("lock_hours")}>
-          <Select
-            value={String(s.lockHours)}
-            disabled={locked}
-            onValueChange={(v) => set({ lockHours: Number(v) })}
-          >
+          <Select value={String(s.lockHours)} disabled={locked} onValueChange={(v) => set({ lockHours: Number(v) })}>
             <SelectTrigger className="w-56">
               <SelectValue />
             </SelectTrigger>

@@ -1,15 +1,6 @@
-import type {
-  AppState,
-  BlockPageConfig,
-  ErrorCode,
-  Rule,
-  RuleInput,
-  Settings,
-} from "./types";
+import type { AppState, BlockPageConfig, ErrorCode, Rule, RuleInput, Settings } from "./types";
 
-export type RulePatch = Partial<
-  Pick<Rule, "kind" | "pattern" | "mode" | "enabled" | "scopes" | "schedule" | "note">
->;
+export type RulePatch = Partial<Pick<Rule, "kind" | "pattern" | "mode" | "enabled" | "scopes" | "schedule" | "note">>;
 
 export type Request =
   | { t: "state" }
@@ -60,9 +51,7 @@ export interface ResponseMap {
   "blocked.snooze": null;
 }
 
-export type Reply<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: { code: ErrorCode; detail?: string } };
+export type Reply<T> = { ok: true; data: T } | { ok: false; error: { code: ErrorCode; detail?: string } };
 
 export class AegisError extends Error {
   readonly code: ErrorCode;

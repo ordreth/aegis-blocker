@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
 import { KeyRound } from "lucide-react";
+import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "./Logo";
@@ -36,12 +36,8 @@ export function AuthGate() {
       <form onSubmit={submit} className="grid w-full max-w-xs gap-5 text-center">
         <Logo size={56} className="mx-auto" />
         <div className="grid gap-1">
-          <h1 className="text-xl font-semibold">
-            {mode === "login" ? t("vault_title") : t("recovery_title")}
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            {mode === "login" ? t("vault_desc") : t("recovery_desc")}
-          </p>
+          <h1 className="text-xl font-semibold">{mode === "login" ? t("vault_title") : t("recovery_title")}</h1>
+          <p className="text-muted-foreground text-sm">{mode === "login" ? t("vault_desc") : t("recovery_desc")}</p>
         </div>
         <Field label={mode === "login" ? t("password") : t("recovery_code")} className="text-left">
           <Input

@@ -30,7 +30,8 @@ export const en = {
   err_invalid: "That value is not valid.",
   err_invalid_host: "Enter a valid site, like reddit.com or reddit.com/r/memes.",
   err_invalid_regex: "That regular expression is invalid.",
-  err_unsafe_regex: "That expression could freeze the browser. Simplify it (no nested repeats, lookaheads or back-references).",
+  err_unsafe_regex:
+    "That expression could freeze the browser. Simplify it (no nested repeats, lookaheads or back-references).",
   err_too_broad: "That rule would match almost everything. Be more specific.",
   err_too_long: "That is too long.",
   err_empty: "Type something to block.",
@@ -56,7 +57,8 @@ export const en = {
   kind_path_hint: "Only that path, e.g. reddit.com/r/memes",
   kind_keyword_hint: "Any address (or title) containing the word",
   kind_regex_hint: "Advanced pattern, e.g. /(shorts|reels)/",
-  probe_note: "Websites can find out which words you block by testing guesses. For anything private, block the site or the page instead.",
+  probe_note:
+    "Websites can find out which words you block by testing guesses. For anything private, block the site or the page instead.",
   mode_block: "Block",
   mode_allow: "Always allow",
   mode_allow_hint: "Allow rules override block rules",
@@ -95,7 +97,8 @@ export const en = {
   quick_block_desc: "You are on this site right now.",
   quick_page: "Block only this section",
   allow_note_title: "Tip",
-  allow_note: "An “Always allow” rule beats block rules, so you can block reddit.com and allow reddit.com/r/programming.",
+  allow_note:
+    "An “Always allow” rule beats block rules, so you can block reddit.com and allow reddit.com/r/programming.",
   days_0: "Sun",
   days_1: "Mon",
   days_2: "Tue",
@@ -124,8 +127,10 @@ export const en = {
   lock_enable: "Activate Absolute Mode",
   lock_extend: "Extend lock",
   lock_confirm_title: "Activate Absolute Mode?",
-  lock_confirm_desc: "For the next {duration} you will not be able to remove, edit or pause rules, change the lock settings or use the recovery code. This cannot be undone.",
-  lock_note: "Tip: enable “Allow in Incognito” for Aegis in chrome://extensions so private windows are covered too. Disabling or uninstalling the extension can't be prevented by any extension.",
+  lock_confirm_desc:
+    "For the next {duration} you will not be able to remove, edit or pause rules, change the lock settings or use the recovery code. This cannot be undone.",
+  lock_note:
+    "Tip: enable “Allow in Incognito” for Aegis in chrome://extensions so private windows are covered too. Disabling or uninstalling the extension can't be prevented by any extension.",
   lock_duration: "Lock duration",
   lock_confirm: "Lock for {duration}",
   unit_m: "min",
@@ -150,7 +155,8 @@ export const en = {
   recovery_saved_desc: "It is the only way to remove the password if you forget it. Aegis cannot show it again.",
   recovery_saved_check: "I stored my recovery code safely",
   upgrade_title: "Security upgrade",
-  upgrade_desc: "Your password is now protected with a stronger algorithm. Here is a new recovery code — the old one no longer works.",
+  upgrade_desc:
+    "Your password is now protected with a stronger algorithm. Here is a new recovery code — the old one no longer works.",
   current_password: "Current password",
   change_password: "Change password",
   disable_password: "Remove password",
@@ -251,13 +257,16 @@ export const en = {
 
   about_title: "About",
   about_privacy_title: "Private by design",
-  about_privacy: "Aegis has no server, no analytics and no remote code. Its pages are not allowed to make network requests at all, and everything you configure lives only in this browser.",
+  about_privacy:
+    "Aegis has no server, no analytics and no remote code. Its pages are not allowed to make network requests at all, and everything you configure lives only in this browser.",
   about_limits_title: "What Aegis cannot do",
-  about_limits: "Aegis is a self-control tool, not a lock against a determined owner: anyone can disable or remove an extension from chrome://extensions. Absolute Mode raises the bar for impulsive decisions, not for sabotage.",
+  about_limits:
+    "Aegis is a self-control tool, not a lock against a determined owner: anyone can disable or remove an extension from chrome://extensions. Absolute Mode raises the bar for impulsive decisions, not for sabotage.",
   about_version: "Version {v}",
   about_source: "Open source",
   about_feedback_title: "Feedback",
-  about_feedback: "Ordreth's apps are made for our own use and shared as they are: no roadmap and no promised dates. Feedback and problem reports go to contact@ordreth.com; we read every message and fix what we can.",
+  about_feedback:
+    "Ordreth's apps are made for our own use and shared as they are: no roadmap and no promised dates. Feedback and problem reports go to contact@ordreth.com; we read every message and fix what we can.",
   about_feedback_email: "Write to contact@ordreth.com",
   about_feedback_issue: "Report a problem on GitHub",
   about_website: "Website",

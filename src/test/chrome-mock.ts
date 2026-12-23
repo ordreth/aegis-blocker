@@ -6,9 +6,7 @@ function area(initial: Record<string, unknown> = {}) {
     get: vi.fn(async (keys?: string | string[] | null) => {
       if (keys == null) return structuredClone(data);
       const list = Array.isArray(keys) ? keys : [keys];
-      return structuredClone(
-        Object.fromEntries(list.filter((k) => k in data).map((k) => [k, data[k]])),
-      );
+      return structuredClone(Object.fromEntries(list.filter((k) => k in data).map((k) => [k, data[k]])));
     }),
     set: vi.fn(async (items: Record<string, unknown>) => {
       data = { ...data, ...structuredClone(items) };
@@ -33,10 +31,7 @@ export interface ChromeMock {
   alarms: Map<string, number>;
 }
 
-export function installChrome(seed?: {
-  local?: Record<string, unknown>;
-  sync?: Record<string, unknown>;
-}): ChromeMock {
+export function installChrome(seed?: { local?: Record<string, unknown>; sync?: Record<string, unknown> }): ChromeMock {
   const m: ChromeMock = {
     local: area(seed?.local),
     session: area(),
@@ -73,14 +68,8 @@ export function installChrome(seed?: {
     declarativeNetRequest: {
       getDynamicRules: vi.fn(async () => m.dnr.rules),
       updateDynamicRules: vi.fn(
-        async (o: {
-          removeRuleIds?: number[];
-          addRules?: chrome.declarativeNetRequest.Rule[];
-        }) => {
-          m.dnr.rules = [
-            ...m.dnr.rules.filter((r) => !o.removeRuleIds?.includes(r.id)),
-            ...(o.addRules ?? []),
-          ];
+        async (o: { removeRuleIds?: number[]; addRules?: chrome.declarativeNetRequest.Rule[] }) => {
+          m.dnr.rules = [...m.dnr.rules.filter((r) => !o.removeRuleIds?.includes(r.id)), ...(o.addRules ?? [])];
         },
       ),
       isRegexSupported: vi.fn(async ({ regex }: { regex: string }) => ({

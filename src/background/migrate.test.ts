@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Request } from "@/shared/messages";
 import type { Rule } from "@/shared/types";
-import { installChrome, type ChromeMock } from "@/test/chrome-mock";
+import { type ChromeMock, installChrome } from "@/test/chrome-mock";
 import { handlers } from "./handlers";
 import { migrate } from "./migrate";
 import { K } from "./state";
@@ -20,7 +20,12 @@ describe("migration from v1 when chrome.storage.sync is unavailable", () => {
       local: { block_rules: [{ id: 1, urlPattern: "reddit.com" }] },
       sync: {
         aegis_settings: { theme: "light", absoluteModeDurationHours: 48 },
-        aegis_security_config: { isEnabled: true, passwordHash: "ab".repeat(32), salt: "s", recoveryHash: "cd".repeat(32) },
+        aegis_security_config: {
+          isEnabled: true,
+          passwordHash: "ab".repeat(32),
+          salt: "s",
+          recoveryHash: "cd".repeat(32),
+        },
       },
     });
 

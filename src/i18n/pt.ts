@@ -32,7 +32,8 @@ export const pt: Messages = {
   err_invalid: "Esse valor não é válido.",
   err_invalid_host: "Digite um site válido, como reddit.com ou reddit.com/r/memes.",
   err_invalid_regex: "Essa expressão regular é inválida.",
-  err_unsafe_regex: "Essa expressão pode travar o navegador. Simplifique (sem repetições aninhadas, lookahead ou referências).",
+  err_unsafe_regex:
+    "Essa expressão pode travar o navegador. Simplifique (sem repetições aninhadas, lookahead ou referências).",
   err_too_broad: "Essa regra bloquearia quase tudo. Seja mais específico.",
   err_too_long: "Texto longo demais.",
   err_empty: "Digite algo para bloquear.",
@@ -58,7 +59,8 @@ export const pt: Messages = {
   kind_path_hint: "Somente esse caminho, ex.: reddit.com/r/memes",
   kind_keyword_hint: "Qualquer endereço (ou título) com a palavra",
   kind_regex_hint: "Padrão avançado, ex.: /(shorts|reels)/",
-  probe_note: "Sites conseguem descobrir quais palavras você bloqueia testando palpites. Para algo privado, bloqueie o site ou a página.",
+  probe_note:
+    "Sites conseguem descobrir quais palavras você bloqueia testando palpites. Para algo privado, bloqueie o site ou a página.",
   mode_block: "Bloquear",
   mode_allow: "Sempre permitir",
   mode_allow_hint: "Regras de permissão vencem as de bloqueio",
@@ -97,7 +99,8 @@ export const pt: Messages = {
   quick_block_desc: "Você está neste site agora.",
   quick_page: "Bloquear só esta seção",
   allow_note_title: "Dica",
-  allow_note: "Uma regra “Sempre permitir” vence as de bloqueio: dá para bloquear reddit.com e liberar reddit.com/r/programming.",
+  allow_note:
+    "Uma regra “Sempre permitir” vence as de bloqueio: dá para bloquear reddit.com e liberar reddit.com/r/programming.",
   days_0: "Dom",
   days_1: "Seg",
   days_2: "Ter",
@@ -120,14 +123,17 @@ export const pt: Messages = {
   pack_added: "{n} regras adicionadas.",
 
   lock_title: "Modo Absoluto",
-  lock_desc: "Uma trava com tempo: você ainda pode adicionar bloqueios, mas nada pode ser removido, pausado ou enfraquecido até o fim.",
+  lock_desc:
+    "Uma trava com tempo: você ainda pode adicionar bloqueios, mas nada pode ser removido, pausado ou enfraquecido até o fim.",
   lock_active: "O Modo Absoluto está ativo",
   lock_left: "Faltam {time}",
   lock_enable: "Ativar Modo Absoluto",
   lock_extend: "Estender trava",
   lock_confirm_title: "Ativar o Modo Absoluto?",
-  lock_confirm_desc: "Pelos próximos {duration} você não poderá remover, editar ou pausar regras, mudar as configurações da trava nem usar o código de recuperação. Isso não pode ser desfeito.",
-  lock_note: "Dica: ative “Permitir no modo anônimo” para o Aegis em chrome://extensions para cobrir também janelas privadas. Nenhuma extensão consegue impedir que ela seja desativada ou removida.",
+  lock_confirm_desc:
+    "Pelos próximos {duration} você não poderá remover, editar ou pausar regras, mudar as configurações da trava nem usar o código de recuperação. Isso não pode ser desfeito.",
+  lock_note:
+    "Dica: ative “Permitir no modo anônimo” para o Aegis em chrome://extensions para cobrir também janelas privadas. Nenhuma extensão consegue impedir que ela seja desativada ou removida.",
   lock_duration: "Duração da trava",
   lock_confirm: "Travar por {duration}",
   unit_m: "min",
@@ -152,7 +158,8 @@ export const pt: Messages = {
   recovery_saved_desc: "É a única forma de remover a senha se você a esquecer. O Aegis não consegue mostrá-lo de novo.",
   recovery_saved_check: "Guardei meu código de recuperação em local seguro",
   upgrade_title: "Atualização de segurança",
-  upgrade_desc: "Sua senha agora é protegida por um algoritmo mais forte. Aqui está um novo código de recuperação — o antigo deixou de funcionar.",
+  upgrade_desc:
+    "Sua senha agora é protegida por um algoritmo mais forte. Aqui está um novo código de recuperação — o antigo deixou de funcionar.",
   current_password: "Senha atual",
   change_password: "Alterar senha",
   disable_password: "Remover senha",
@@ -174,14 +181,16 @@ export const pt: Messages = {
   confirm_delete_desc: "Pergunta antes de remover uma regra.",
   lock_hours: "Duração padrão da trava",
   snooze_title: "Pausa consciente",
-  snooze_desc: "Permite que a tela de bloqueio ofereça uma pausa curta e deliberada. Desativada durante o Modo Absoluto.",
+  snooze_desc:
+    "Permite que a tela de bloqueio ofereça uma pausa curta e deliberada. Desativada durante o Modo Absoluto.",
   snooze_enable: "Oferecer desbloqueio temporário",
   snooze_wait: "Espera até aparecer (segundos)",
   snooze_minutes: "Desbloquear por (minutos)",
   settings_saved: "Salvo.",
 
   bp_title: "Tela de bloqueio",
-  bp_desc: "Desenhe o que você vê quando um site é bloqueado — faça algo que realmente traga você de volta ao trabalho.",
+  bp_desc:
+    "Desenhe o que você vê quando um site é bloqueado — faça algo que realmente traga você de volta ao trabalho.",
   bp_content: "Conteúdo",
   bp_text_title: "Título",
   bp_text_message: "Mensagem",
@@ -253,13 +262,16 @@ export const pt: Messages = {
 
   about_title: "Sobre",
   about_privacy_title: "Privado por design",
-  about_privacy: "O Aegis não tem servidor, análise de uso nem código remoto. Suas páginas nem têm permissão para fazer requisições de rede, e tudo o que você configura fica somente neste navegador.",
+  about_privacy:
+    "O Aegis não tem servidor, análise de uso nem código remoto. Suas páginas nem têm permissão para fazer requisições de rede, e tudo o que você configura fica somente neste navegador.",
   about_limits_title: "O que o Aegis não consegue fazer",
-  about_limits: "O Aegis é uma ferramenta de autocontrole, não uma trava contra o próprio dono determinado: qualquer pessoa pode desativar ou remover uma extensão em chrome://extensions. O Modo Absoluto dificulta decisões impulsivas, não sabotagem.",
+  about_limits:
+    "O Aegis é uma ferramenta de autocontrole, não uma trava contra o próprio dono determinado: qualquer pessoa pode desativar ou remover uma extensão em chrome://extensions. O Modo Absoluto dificulta decisões impulsivas, não sabotagem.",
   about_version: "Versão {v}",
   about_source: "Código aberto",
   about_feedback_title: "Sugestões e problemas",
-  about_feedback: "Os apps da Ordreth são feitos para o nosso próprio uso e compartilhados como estão: sem roadmap e sem datas prometidas. Sugestões e relatos de problemas vão para contact@ordreth.com; lemos todas as mensagens e corrigimos o que conseguimos.",
+  about_feedback:
+    "Os apps da Ordreth são feitos para o nosso próprio uso e compartilhados como estão: sem roadmap e sem datas prometidas. Sugestões e relatos de problemas vão para contact@ordreth.com; lemos todas as mensagens e corrigimos o que conseguimos.",
   about_feedback_email: "Escrever para contact@ordreth.com",
   about_feedback_issue: "Relatar um problema no GitHub",
   about_website: "Site",

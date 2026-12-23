@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { AegisError } from "@/shared/messages";
 import type { Request } from "@/shared/messages";
+import { AegisError } from "@/shared/messages";
 import type { Rule } from "@/shared/types";
-import { installChrome, type ChromeMock } from "@/test/chrome-mock";
+import { type ChromeMock, installChrome } from "@/test/chrome-mock";
 import { handlers } from "./handlers";
 import { K } from "./state";
 

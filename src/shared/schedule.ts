@@ -1,5 +1,5 @@
+import { type MatchContext, ruleMatches } from "./patterns";
 import type { Rule, Schedule } from "./types";
-import { ruleMatches, type MatchContext } from "./patterns";
 
 export const DAY_MS = 86_400_000;
 
@@ -40,10 +40,7 @@ export function nextBoundary(rules: Rule[], now: number): number | null {
   return best;
 }
 
-export type Decision =
-  | { action: "none" }
-  | { action: "allow"; rule: Rule }
-  | { action: "block"; rule: Rule };
+export type Decision = { action: "none" } | { action: "allow"; rule: Rule } | { action: "block"; rule: Rule };
 
 /** Allow rules win over block rules; snoozed rules are ignored. */
 export function decide(

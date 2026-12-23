@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { ExternalLink, Lock, LogOut } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AuthGate } from "@/ui/AuthGate";
 import { LockBanner } from "@/ui/LockBanner";
@@ -13,7 +13,7 @@ export function PopupApp() {
   const { state, t, run, locked } = useAegis();
   const [lockOpen, setLockOpen] = useState(false);
 
-  if (!state) return <div className="h-[420px]" aria-busy="true" aria-label={t("loading")} />;
+  if (!state) return <div className="h-[420px]" role="status" aria-busy="true" aria-label={t("loading")} />;
   if (state.auth.enabled && !state.auth.unlocked) return <AuthGate />;
 
   return (
@@ -25,16 +25,34 @@ export function PopupApp() {
           <p className="text-muted-foreground truncate text-[11px]">{t("tagline")}</p>
         </div>
         {!locked && (
-          <Button variant="ghost" size="icon-sm" title={t("lock_enable")} aria-label={t("lock_enable")} onClick={() => setLockOpen(true)}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            title={t("lock_enable")}
+            aria-label={t("lock_enable")}
+            onClick={() => setLockOpen(true)}
+          >
             <Lock />
           </Button>
         )}
         {state.auth.enabled && (
-          <Button variant="ghost" size="icon-sm" title={t("lock_vault")} aria-label={t("lock_vault")} onClick={() => void run({ t: "auth.logout" })}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            title={t("lock_vault")}
+            aria-label={t("lock_vault")}
+            onClick={() => void run({ t: "auth.logout" })}
+          >
             <LogOut />
           </Button>
         )}
-        <Button variant="ghost" size="icon-sm" title={t("open_dashboard")} aria-label={t("open_dashboard")} onClick={() => void chrome.runtime.openOptionsPage()}>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          title={t("open_dashboard")}
+          aria-label={t("open_dashboard")}
+          onClick={() => void chrome.runtime.openOptionsPage()}
+        >
           <ExternalLink />
         </Button>
       </header>

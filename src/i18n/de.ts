@@ -32,7 +32,8 @@ export const de: Messages = {
   err_invalid: "Dieser Wert ist ungültig.",
   err_invalid_host: "Gib eine gültige Seite ein, z. B. reddit.com oder reddit.com/r/memes.",
   err_invalid_regex: "Dieser reguläre Ausdruck ist ungültig.",
-  err_unsafe_regex: "Dieser Ausdruck könnte den Browser einfrieren. Vereinfache ihn (keine verschachtelten Wiederholungen, Lookaheads oder Rückverweise).",
+  err_unsafe_regex:
+    "Dieser Ausdruck könnte den Browser einfrieren. Vereinfache ihn (keine verschachtelten Wiederholungen, Lookaheads oder Rückverweise).",
   err_too_broad: "Diese Regel würde fast alles blockieren. Sei genauer.",
   err_too_long: "Zu lang.",
   err_empty: "Gib etwas zum Blockieren ein.",
@@ -58,7 +59,8 @@ export const de: Messages = {
   kind_path_hint: "Nur dieser Pfad, z. B. reddit.com/r/memes",
   kind_keyword_hint: "Jede Adresse (oder jeder Titel) mit dem Wort",
   kind_regex_hint: "Erweitertes Muster, z. B. /(shorts|reels)/",
-  probe_note: "Websites können durch Ausprobieren herausfinden, welche Wörter du blockierst. Für Privates lieber die Website oder die Seite blockieren.",
+  probe_note:
+    "Websites können durch Ausprobieren herausfinden, welche Wörter du blockierst. Für Privates lieber die Website oder die Seite blockieren.",
   mode_block: "Blockieren",
   mode_allow: "Immer erlauben",
   mode_allow_hint: "Erlauben-Regeln haben Vorrang vor Blockieren-Regeln",
@@ -70,7 +72,8 @@ export const de: Messages = {
   rules_title: "Deine Regeln",
   rules_count: "{n} Regeln",
   rules_empty_title: "Noch nichts blockiert",
-  rules_empty_desc: "Füge eine Seite, eine Unterseite, ein Wort hinzu oder wähle ein Schnellpaket, um deinen Fokus zu schützen.",
+  rules_empty_desc:
+    "Füge eine Seite, eine Unterseite, ein Wort hinzu oder wähle ein Schnellpaket, um deinen Fokus zu schützen.",
   rules_filter_all: "Alle",
   rules_filter_block: "Blockiert",
   rules_filter_allow: "Erlaubt",
@@ -97,7 +100,8 @@ export const de: Messages = {
   quick_block_desc: "Du befindest dich gerade auf dieser Seite.",
   quick_page: "Nur diesen Bereich blockieren",
   allow_note_title: "Tipp",
-  allow_note: "Eine „Immer erlauben“-Regel schlägt Blockieren-Regeln: Du kannst reddit.com blockieren und reddit.com/r/programming erlauben.",
+  allow_note:
+    "Eine „Immer erlauben“-Regel schlägt Blockieren-Regeln: Du kannst reddit.com blockieren und reddit.com/r/programming erlauben.",
   days_0: "So",
   days_1: "Mo",
   days_2: "Di",
@@ -120,14 +124,17 @@ export const de: Messages = {
   pack_added: "{n} Regeln hinzugefügt.",
 
   lock_title: "Absolutmodus",
-  lock_desc: "Eine Zeitsperre: Du kannst weiter Blockierungen hinzufügen, aber nichts entfernen, pausieren oder abschwächen, bis sie endet.",
+  lock_desc:
+    "Eine Zeitsperre: Du kannst weiter Blockierungen hinzufügen, aber nichts entfernen, pausieren oder abschwächen, bis sie endet.",
   lock_active: "Absolutmodus ist aktiv",
   lock_left: "Noch {time}",
   lock_enable: "Absolutmodus aktivieren",
   lock_extend: "Sperre verlängern",
   lock_confirm_title: "Absolutmodus aktivieren?",
-  lock_confirm_desc: "Für die nächsten {duration} kannst du keine Regeln entfernen, bearbeiten oder pausieren, die Sperreinstellungen nicht ändern und den Wiederherstellungscode nicht nutzen. Das lässt sich nicht rückgängig machen.",
-  lock_note: "Tipp: Aktiviere für Aegis in chrome://extensions „Im Inkognito-Modus zulassen“, damit auch private Fenster abgedeckt sind. Kein Add-on kann verhindern, dass es deaktiviert oder entfernt wird.",
+  lock_confirm_desc:
+    "Für die nächsten {duration} kannst du keine Regeln entfernen, bearbeiten oder pausieren, die Sperreinstellungen nicht ändern und den Wiederherstellungscode nicht nutzen. Das lässt sich nicht rückgängig machen.",
+  lock_note:
+    "Tipp: Aktiviere für Aegis in chrome://extensions „Im Inkognito-Modus zulassen“, damit auch private Fenster abgedeckt sind. Kein Add-on kann verhindern, dass es deaktiviert oder entfernt wird.",
   lock_duration: "Sperrdauer",
   lock_confirm: "Für {duration} sperren",
   unit_m: "Min.",
@@ -149,10 +156,12 @@ export const de: Messages = {
   set_password: "Passwort festlegen",
   passwords_mismatch: "Die Passwörter stimmen nicht überein.",
   recovery_saved_title: "Speichere deinen Wiederherstellungscode",
-  recovery_saved_desc: "Nur damit kannst du das Passwort entfernen, falls du es vergisst. Aegis kann ihn nicht erneut anzeigen.",
+  recovery_saved_desc:
+    "Nur damit kannst du das Passwort entfernen, falls du es vergisst. Aegis kann ihn nicht erneut anzeigen.",
   recovery_saved_check: "Ich habe meinen Wiederherstellungscode sicher aufbewahrt",
   upgrade_title: "Sicherheitsupdate",
-  upgrade_desc: "Dein Passwort wird jetzt mit einem stärkeren Algorithmus geschützt. Hier ist ein neuer Wiederherstellungscode – der alte funktioniert nicht mehr.",
+  upgrade_desc:
+    "Dein Passwort wird jetzt mit einem stärkeren Algorithmus geschützt. Hier ist ein neuer Wiederherstellungscode – der alte funktioniert nicht mehr.",
   current_password: "Aktuelles Passwort",
   change_password: "Passwort ändern",
   disable_password: "Passwort entfernen",
@@ -181,7 +190,8 @@ export const de: Messages = {
   settings_saved: "Gespeichert.",
 
   bp_title: "Sperrseite",
-  bp_desc: "Gestalte, was du siehst, wenn eine Seite blockiert ist – etwas, das dich wirklich zurück an die Arbeit bringt.",
+  bp_desc:
+    "Gestalte, was du siehst, wenn eine Seite blockiert ist – etwas, das dich wirklich zurück an die Arbeit bringt.",
   bp_content: "Inhalt",
   bp_text_title: "Titel",
   bp_text_message: "Nachricht",
@@ -253,13 +263,16 @@ export const de: Messages = {
 
   about_title: "Über",
   about_privacy_title: "Privat von Grund auf",
-  about_privacy: "Aegis hat keinen Server, keine Analysen und keinen Remote-Code. Seine Seiten dürfen gar keine Netzwerkanfragen stellen, und alles, was du einstellst, bleibt nur in diesem Browser.",
+  about_privacy:
+    "Aegis hat keinen Server, keine Analysen und keinen Remote-Code. Seine Seiten dürfen gar keine Netzwerkanfragen stellen, und alles, was du einstellst, bleibt nur in diesem Browser.",
   about_limits_title: "Was Aegis nicht kann",
-  about_limits: "Aegis ist ein Selbstkontroll-Werkzeug, kein Schloss gegen einen entschlossenen Besitzer: Jeder kann eine Erweiterung in chrome://extensions deaktivieren oder entfernen. Der Absolutmodus erschwert impulsive Entscheidungen, keine Sabotage.",
+  about_limits:
+    "Aegis ist ein Selbstkontroll-Werkzeug, kein Schloss gegen einen entschlossenen Besitzer: Jeder kann eine Erweiterung in chrome://extensions deaktivieren oder entfernen. Der Absolutmodus erschwert impulsive Entscheidungen, keine Sabotage.",
   about_version: "Version {v}",
   about_source: "Open Source",
   about_feedback_title: "Feedback",
-  about_feedback: "Die Apps von Ordreth entstehen für unseren eigenen Gebrauch und werden so geteilt, wie sie sind: ohne Roadmap und ohne versprochene Termine. Feedback und Fehlerberichte gehen an contact@ordreth.com; wir lesen jede Nachricht und beheben, was wir können.",
+  about_feedback:
+    "Die Apps von Ordreth entstehen für unseren eigenen Gebrauch und werden so geteilt, wie sie sind: ohne Roadmap und ohne versprochene Termine. Feedback und Fehlerberichte gehen an contact@ordreth.com; wir lesen jede Nachricht und beheben, was wir können.",
   about_feedback_email: "An contact@ordreth.com schreiben",
   about_feedback_issue: "Problem auf GitHub melden",
   about_website: "Website",

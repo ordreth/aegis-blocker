@@ -1,8 +1,9 @@
 /** Shared by the end-to-end specs: a real browser with the built extension loaded. */
-import { chromium, type BrowserContext, type Page } from "@playwright/test";
+
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { type BrowserContext, chromium, type Page } from "@playwright/test";
 
 export interface Browser {
   context: BrowserContext;
@@ -16,7 +17,7 @@ export async function launch(): Promise<Browser> {
   const profile = mkdtempSync(join(tmpdir(), "aegis-e2e-"));
   const context = await chromium.launchPersistentContext(profile, {
     executablePath: process.env.AEGIS_CHROME,
-    channel: process.env.AEGIS_CHROME ? undefined : "chrome",
+    channel: process.env.AEGIS_CHROME ? undefined : "chromium",
     headless: false,
     args: [
       `--disable-extensions-except=${dist}`,
@@ -31,6 +32,9 @@ export async function launch(): Promise<Browser> {
 }
 
 /** Sends a request to the service worker the way the extension's own pages do. */
-export async function api<T = unknown>(page: Page, req: Record<string, unknown>): Promise<{ ok: boolean; data?: T; error?: { code: string } }> {
+export async function api<T = unknown>(
+  page: Page,
+  req: Record<string, unknown>,
+): Promise<{ ok: boolean; data?: T; error?: { code: string } }> {
   return page.evaluate((r) => chrome.runtime.sendMessage(r), req);
 }

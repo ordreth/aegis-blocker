@@ -1,7 +1,7 @@
-import { useEffect, useState, type ComponentType } from "react";
 import { Info, ListChecks, Lock, Package, Paintbrush, Settings } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { type ComponentType, useEffect, useState } from "react";
 import type { MessageKey } from "@/i18n";
+import { cn } from "@/lib/utils";
 import { AboutPanel } from "@/ui/AboutPanel";
 import { AuthGate } from "@/ui/AuthGate";
 import { BlockPageEditor } from "@/ui/BlockPageEditor";
@@ -15,7 +15,16 @@ import { SettingsPanel } from "@/ui/SettingsPanel";
 import { useAegis } from "@/ui/store";
 
 const TABS: { id: string; label: MessageKey; icon: typeof Info; View: ComponentType }[] = [
-  { id: "rules", label: "tab_rules", icon: ListChecks, View: () => <Section><RulesPanel /></Section> },
+  {
+    id: "rules",
+    label: "tab_rules",
+    icon: ListChecks,
+    View: () => (
+      <Section>
+        <RulesPanel />
+      </Section>
+    ),
+  },
   { id: "packs", label: "tab_packs", icon: Package, View: PacksPanel },
   { id: "blockpage", label: "tab_blockpage", icon: Paintbrush, View: BlockPageEditor },
   { id: "security", label: "tab_security", icon: Lock, View: SecurityPanel },
@@ -36,7 +45,12 @@ export function OptionsApp() {
   }, []);
 
   if (!state) return <div aria-busy="true" className="min-h-screen" />;
-  if (state.auth.enabled && !state.auth.unlocked) return <div className="min-h-screen"><AuthGate /></div>;
+  if (state.auth.enabled && !state.auth.unlocked)
+    return (
+      <div className="min-h-screen">
+        <AuthGate />
+      </div>
+    );
 
   const active = TABS.find((x) => x.id === tab) ?? TABS[0];
   if (!active) return null;
@@ -59,7 +73,9 @@ export function OptionsApp() {
               aria-current={id === active.id ? "page" : undefined}
               className={cn(
                 "focus-visible:ring-ring/50 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-[3px]",
-                id === active.id ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
+                id === active.id
+                  ? "bg-accent text-accent-foreground"
+                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
               )}
             >
               <Icon className="size-4" /> {t(label)}

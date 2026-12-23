@@ -50,7 +50,11 @@ describe("declarativeNetRequest redirect", () => {
       "https://a.example/?q=cat%20videos",
       "https://a.example/concatenate",
     ];
-    for (const r of [rule("domain", "example.com"), rule("keyword", "cat videos"), rule("regex", "^https://a\\.example/\\?")])
+    for (const r of [
+      rule("domain", "example.com"),
+      rule("keyword", "cat videos"),
+      rule("regex", "^https://a\\.example/\\?"),
+    ])
       for (const url of urls) expect(dnrRedirect(r, url) !== null, `${r.pattern} ${url}`).toBe(ruleMatches(r, { url }));
   });
 });

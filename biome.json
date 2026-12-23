@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["./biome.base.json"],
+  "files": { "includes": ["!**/__screenshots__", "!**/*.svg", "!**/*.md", "!store-assets"] },
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noConsole": { "level": "error", "options": { "allow": ["warn", "error"] } }
+      },
+      "a11y": { "noLabelWithoutControl": { "level": "error", "options": { "inputComponents": ["Checkbox"] } } }
+    }
+  },
+  "overrides": [{ "includes": ["scripts/**"], "linter": { "rules": { "suspicious": { "noConsole": "off" } } } }]
+}

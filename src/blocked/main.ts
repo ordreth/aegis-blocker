@@ -1,9 +1,8 @@
 import "./blocked.css";
 import { createT, resolveLocale } from "@/i18n";
-import { normalizeHttpUrl } from "@/shared/patterns";
 import { AegisError } from "@/shared/messages";
-import { DEFAULT_BLOCK_PAGE } from "@/shared/schema";
-import { sanitizeBlockPage } from "@/shared/schema";
+import { normalizeHttpUrl } from "@/shared/patterns";
+import { DEFAULT_BLOCK_PAGE, sanitizeBlockPage } from "@/shared/schema";
 import type { Settings } from "@/shared/types";
 import { send } from "@/ui/client";
 import { renderBlockPage } from "./render";

@@ -1,14 +1,5 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import { createT, resolveLocale, type MessageKey, type TFunction } from "@/i18n";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createT, type MessageKey, resolveLocale, type TFunction } from "@/i18n";
 import { AegisError, type Request, type ResponseMap } from "@/shared/messages";
 import type { AppState, ErrorCode, Locale } from "@/shared/types";
 import { send } from "./client";
@@ -53,8 +44,7 @@ export function useNow(intervalMs = 1000): number {
 }
 
 function applyTheme(pref: AppState["settings"]["theme"]) {
-  const dark =
-    pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);
 }
 
@@ -73,7 +63,6 @@ export function AegisProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Subscribes to an external system (extension storage); state is set after the async read.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     void refresh();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onChange = (_: unknown, area: string) => {

@@ -1,6 +1,6 @@
-import { Children, cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode, useId } from "react";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 export function Field({
   label,
@@ -114,6 +114,7 @@ export function Segmented<T extends string>({
       className={cn("bg-muted/60 inline-flex flex-wrap gap-1 rounded-lg p-1", className)}
     >
       {options.map((o) => (
+        // biome-ignore lint/a11y/useSemanticElements: a segmented control drawn with buttons
         <button
           key={o.value}
           type="button"
@@ -136,15 +137,7 @@ export function Segmented<T extends string>({
   );
 }
 
-export function ToggleRow({
-  title,
-  desc,
-  control,
-}: {
-  title: ReactNode;
-  desc?: ReactNode;
-  control: ReactNode;
-}) {
+export function ToggleRow({ title, desc, control }: { title: ReactNode; desc?: ReactNode; control: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4">
       <div className="grid gap-0.5">

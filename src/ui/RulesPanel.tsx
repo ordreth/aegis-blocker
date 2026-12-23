@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState, type FormEvent } from "react";
 import {
+  Clock,
   Code2,
   Download,
   FileText,
@@ -13,8 +13,8 @@ import {
   Trash2,
   Type,
   Upload,
-  Clock,
 } from "lucide-react";
+import { type FormEvent, useMemo, useRef, useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,10 +28,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import type { MessageKey } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { parseInput } from "@/shared/patterns";
 import { minutesToTime } from "@/shared/schedule";
-import type { MessageKey } from "@/i18n";
 import type { Rule, RuleKind, RuleMode } from "@/shared/types";
 import { Badge, Segmented } from "./primitives";
 import { displayPattern, RuleDialog } from "./RuleDialog";
@@ -204,7 +204,9 @@ export function RulesPanel({ compact = false }: { compact?: boolean }) {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return rules.filter(
-      (r) => (filter === "all" || r.mode === filter) && (!q || r.pattern.toLowerCase().includes(q) || r.note.toLowerCase().includes(q)),
+      (r) =>
+        (filter === "all" || r.mode === filter) &&
+        (!q || r.pattern.toLowerCase().includes(q) || r.note.toLowerCase().includes(q)),
     );
   }, [rules, filter, query]);
 
@@ -242,7 +244,8 @@ export function RulesPanel({ compact = false }: { compact?: boolean }) {
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">
-          {t("rules_title")} <span className="text-muted-foreground font-normal">· {t("rules_count", { n: rules.length })}</span>
+          {t("rules_title")}{" "}
+          <span className="text-muted-foreground font-normal">· {t("rules_count", { n: rules.length })}</span>
         </h2>
         <div className="flex items-center gap-1">
           {!compact && !locked && (
@@ -276,7 +279,12 @@ export function RulesPanel({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-40 flex-1">
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 size-4" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("search")} className="pl-8" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("search")}
+              className="pl-8"
+            />
           </div>
           <Segmented
             value={filter}

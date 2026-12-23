@@ -1,0 +1,9 @@
+{
+  "popup": ["button-name", "color-contrast"],
+  "rules": ["color-contrast"],
+  "packs": ["color-contrast"],
+  "blockpage": ["button-name", "color-contrast"],
+  "security": ["color-contrast"],
+  "settings": ["button-name", "color-contrast"],
+  "about": ["color-contrast"]
+}

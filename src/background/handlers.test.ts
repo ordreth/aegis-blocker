@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { AegisError } from "@/shared/messages";
 import type { Request } from "@/shared/messages";
-import { installChrome, type ChromeMock } from "@/test/chrome-mock";
+import { AegisError } from "@/shared/messages";
+import { type ChromeMock, installChrome } from "@/test/chrome-mock";
 import { checkTab, enforceGuard } from "./engine";
 import { handlers } from "./handlers";
 import { migrate } from "./migrate";
@@ -56,7 +56,7 @@ describe("rules", () => {
     await call({ t: "rule.update", id: r.id, patch: { enabled: false } });
     expect(mock.dnr.rules).toHaveLength(0);
     await call({ t: "rule.remove", id: r.id });
-    expect((await call({ t: "state" }) as { rules: unknown[] }).rules).toHaveLength(0);
+    expect(((await call({ t: "state" })) as { rules: unknown[] }).rules).toHaveLength(0);
   });
   it("redirects already-open tabs and SPA navigations", async () => {
     mock.tabs.push({ id: 7, url: "https://x.com/home" }, { id: 8, url: "https://ok.com/" });
@@ -93,7 +93,9 @@ describe("Absolute Mode", () => {
     expect(await code(add("domain", "ok.com", { mode: "allow" }))).toBe("locked");
     expect(await code(call({ t: "rules.import", mode: "replace", json: "[]" }))).toBe("locked");
     expect(await code(call({ t: "settings.set", patch: { lockHours: 1 } }))).toBe("locked");
-    expect(await code(call({ t: "settings.set", patch: { snooze: { enabled: true, waitSeconds: 5, minutes: 60 } } }))).toBe("locked");
+    expect(
+      await code(call({ t: "settings.set", patch: { snooze: { enabled: true, waitSeconds: 5, minutes: 60 } } })),
+    ).toBe("locked");
     expect(await code(call({ t: "blocked.snooze", n: 1, url: "https://x.com/" }))).toBe("locked");
   });
   it("still allows adding blocks, cosmetic settings, note edits and extending", async () => {
@@ -136,7 +138,8 @@ describe("password", () => {
     expect(await code(add("domain", "y.com"))).toBe("auth_required");
     expect(await code(call({ t: "rules.export" }))).toBe("auth_required");
 
-    for (let i = 0; i < 5; i++) expect(await code(call({ t: "auth.login", password: "nope-nope" }))).toBe("wrong_password");
+    for (let i = 0; i < 5; i++)
+      expect(await code(call({ t: "auth.login", password: "nope-nope" }))).toBe("wrong_password");
     expect(await code(call({ t: "auth.login", password: "hunter2hunter2" }))).toBe("throttled");
 
     mock.local.dump()[K.throttle] = { fails: 0, until: 0 };
@@ -153,7 +156,9 @@ describe("password", () => {
   });
   it("recovery code removes the password when not locked; short passwords are refused", async () => {
     expect(await code(call({ t: "auth.setup", password: "short" }))).toBe("weak_password");
-    const { recoveryCode } = (await call({ t: "auth.setup", password: "a-long-enough-pw" })) as { recoveryCode: string };
+    const { recoveryCode } = (await call({ t: "auth.setup", password: "a-long-enough-pw" })) as {
+      recoveryCode: string;
+    };
     await call({ t: "auth.logout" });
     expect(await code(call({ t: "auth.recover", code: "AAAA-BBBB-CCCC-DDDD" }))).toBe("wrong_password");
     await call({ t: "auth.recover", code: recoveryCode.toLowerCase() });
@@ -161,7 +166,9 @@ describe("password", () => {
   });
   it("changes the password", async () => {
     await call({ t: "auth.setup", password: "first-password" });
-    expect(await code(call({ t: "auth.change", current: "wrong-one", next: "second-password" }))).toBe("wrong_password");
+    expect(await code(call({ t: "auth.change", current: "wrong-one", next: "second-password" }))).toBe(
+      "wrong_password",
+    );
     await call({ t: "auth.change", current: "first-password", next: "second-password" });
     await call({ t: "auth.logout" });
     expect(await code(call({ t: "auth.login", password: "first-password" }))).toBe("wrong_password");
@@ -197,7 +204,10 @@ describe("blocked page", () => {
     expect(((await call({ t: "blocked.info", n: 1 })) as { pattern: unknown }).pattern).toBe("x.com");
   });
   it("reports the redirect as unusable once its target gets blocked", async () => {
-    await call({ t: "blockpage.set", config: { redirect: { enabled: true, url: "https://calm.example/", delaySec: 3 } } as never });
+    await call({
+      t: "blockpage.set",
+      config: { redirect: { enabled: true, url: "https://calm.example/", delaySec: 3 } } as never,
+    });
     const info = () => call({ t: "blocked.info", n: 1 }) as Promise<{ canRedirect: boolean }>;
     expect((await info()).canRedirect).toBe(true);
     await add("domain", "calm.example");
@@ -278,7 +288,10 @@ describe("odd patterns", () => {
     const json = JSON.stringify({
       app: "aegis-blocker",
       version: 2,
-      rules: [{ kind: "keyword", pattern: "\ud800x" }, { kind: "domain", pattern: "ok.example" }],
+      rules: [
+        { kind: "keyword", pattern: "\ud800x" },
+        { kind: "domain", pattern: "ok.example" },
+      ],
     });
     expect(await call({ t: "rules.import", json, mode: "merge" })).toEqual({ added: 1, skipped: 1 });
     expect(mock.dnr.rules).toHaveLength(1);

@@ -1,0 +1,2 @@
+# Made-up home directories that are meant to be in the files: one "<file glob> <user name>" per line.
+# Example: src/redact.rs carol

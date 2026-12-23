@@ -16,17 +16,11 @@ const toB64 = (buf: ArrayBuffer | Uint8Array): string => {
   return btoa(s);
 };
 
-const fromB64 = (s: string): Uint8Array<ArrayBuffer> =>
-  Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const fromB64 = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-const toHex = (buf: ArrayBuffer) =>
-  Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+const toHex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 
-async function pbkdf2(
-  secret: string,
-  salt: Uint8Array<ArrayBuffer>,
-  iterations: number,
-): Promise<ArrayBuffer> {
+async function pbkdf2(secret: string, salt: Uint8Array<ArrayBuffer>, iterations: number): Promise<ArrayBuffer> {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret.normalize("NFKC")),
@@ -34,17 +28,10 @@ async function pbkdf2(
     false,
     ["deriveBits"],
   );
-  return crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt, iterations },
-    key,
-    256,
-  );
+  return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256);
 }
 
-export async function createRecord(
-  secret: string,
-  iterations = KDF_ITERATIONS,
-): Promise<PasswordRecord> {
+export async function createRecord(secret: string, iterations = KDF_ITERATIONS): Promise<PasswordRecord> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   return {
     kdf: "pbkdf2-sha256",
@@ -64,10 +51,7 @@ export function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-export async function verifyRecord(
-  secret: string,
-  rec: PasswordRecord,
-): Promise<boolean> {
+export async function verifyRecord(secret: string, rec: PasswordRecord): Promise<boolean> {
   if (rec.kdf === "sha256-legacy") {
     // v1 stored sha256(password + salt) in hex; kept only to migrate users.
     const data = new TextEncoder().encode(secret + rec.salt);
@@ -91,5 +75,4 @@ export function generateRecoveryCode(): string {
   return out;
 }
 
-export const normalizeRecoveryCode = (code: string) =>
-  code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+export const normalizeRecoveryCode = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, "");

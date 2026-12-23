@@ -1,37 +1,19 @@
-import {
-  createRecord,
-  generateRecoveryCode,
-  normalizeRecoveryCode,
-  verifyRecord,
-} from "@/shared/crypto";
+import { createRecord, generateRecoveryCode, normalizeRecoveryCode, verifyRecord } from "@/shared/crypto";
 import { AegisError } from "@/shared/messages";
 import type { AuthStatus } from "@/shared/types";
-import {
-  getAuth,
-  getLockUntil,
-  getSessionUntil,
-  getThrottle,
-  setAuth,
-  setSessionUntil,
-  setThrottle,
-} from "./state";
+import { getAuth, getLockUntil, getSessionUntil, getThrottle, setAuth, setSessionUntil, setThrottle } from "./state";
 
 const SESSION_MS = 10 * 60 * 1000;
 export const MIN_PASSWORD = 8;
 const MAX_SECRET = 256;
 
 const clean = (v: unknown): string => {
-  if (typeof v !== "string" || v.length === 0 || v.length > MAX_SECRET)
-    throw new AegisError("invalid");
+  if (typeof v !== "string" || v.length === 0 || v.length > MAX_SECRET) throw new AegisError("invalid");
   return v;
 };
 
 export async function authStatus(): Promise<AuthStatus> {
-  const [auth, until, throttle] = await Promise.all([
-    getAuth(),
-    getSessionUntil(),
-    getThrottle(),
-  ]);
+  const [auth, until, throttle] = await Promise.all([getAuth(), getSessionUntil(), getThrottle()]);
   return {
     enabled: !!auth,
     unlocked: !auth || until > Date.now(),
@@ -139,9 +121,7 @@ export async function recover(code: unknown): Promise<void> {
   if (!auth) return;
   await checkThrottle();
   const candidates =
-    auth.recovery.kdf === "sha256-legacy"
-      ? [input.toUpperCase().trim()]
-      : [normalizeRecoveryCode(input)];
+    auth.recovery.kdf === "sha256-legacy" ? [input.toUpperCase().trim()] : [normalizeRecoveryCode(input)];
   let ok = false;
   for (const c of candidates) ok ||= await verifyRecord(c, auth.recovery);
   if (!ok) {

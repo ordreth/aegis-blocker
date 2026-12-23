@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { AegisError } from "@/shared/messages";
 import type { Request } from "@/shared/messages";
+import { AegisError } from "@/shared/messages";
 import type { Rule } from "@/shared/types";
-import { installChrome, type ChromeMock } from "@/test/chrome-mock";
+import { type ChromeMock, installChrome } from "@/test/chrome-mock";
 import { syncAll } from "./engine";
 import { handlers } from "./handlers";
 
@@ -27,7 +27,6 @@ beforeEach(() => {
 });
 
 describe("overlapping syncs", () => {
-
   it("does not let an older sync resurrect a rule that was removed meanwhile", async () => {
     const a = await add("domain", "a.example");
     const b = await add("domain", "b.example");
@@ -58,7 +57,8 @@ describe("a rule the browser refuses", () => {
     d.isRegexSupported.mockImplementation(async ({ regex }) => ({ isSupported: !regex.includes(needle) }));
     const real = d.updateDynamicRules.getMockImplementation();
     d.updateDynamicRules.mockImplementation(async (o) => {
-      if (o.addRules?.some((r) => r.condition.regexFilter?.includes(needle))) throw new Error("regex exceeds the memory limit");
+      if (o.addRules?.some((r) => r.condition.regexFilter?.includes(needle)))
+        throw new Error("regex exceeds the memory limit");
       await real(o);
     });
   };
@@ -72,11 +72,15 @@ describe("a rule the browser refuses", () => {
   });
 
   it("still schedules and sweeps tabs when the browser rejects every update", async () => {
-    (dnr().updateDynamicRules as unknown as { mockImplementation(fn: () => Promise<void>): void }).mockImplementation(async () => {
-      throw new Error("internal error");
-    });
+    (dnr().updateDynamicRules as unknown as { mockImplementation(fn: () => Promise<void>): void }).mockImplementation(
+      async () => {
+        throw new Error("internal error");
+      },
+    );
     mock.tabs.push({ id: 5, url: "https://x.example/feed" });
-    expect(await code(add("domain", "x.example", { schedule: { days: [0, 1, 2, 3, 4, 5, 6], start: 0, end: 0 } }))).toBe("ok");
+    expect(
+      await code(add("domain", "x.example", { schedule: { days: [0, 1, 2, 3, 4, 5, 6], start: 0, end: 0 } })),
+    ).toBe("ok");
     expect(mock.updated).toHaveLength(1);
     expect(mock.alarms.has("aegis:boundary")).toBe(true);
   });

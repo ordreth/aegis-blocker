@@ -62,7 +62,7 @@ pnpm build
 Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the `dist` folder.
 Finally open the extension's **Details** and enable **Allow in Incognito** so private windows are covered too.
 
-Requirements: Node.js ≥ 24 and [pnpm](https://pnpm.io). On NixOS/Nix, `nix-shell` with a shell providing `nodejs_24` and `pnpm` is enough.
+Requirements: Node.js ≥ 24 and [pnpm](https://pnpm.io). On NixOS/Nix, `nix develop` brings both.
 
 ## Using it
 
@@ -100,13 +100,20 @@ how to report a vulnerability, and [PRIVACY.md](PRIVACY.md) for the privacy poli
 ```bash
 pnpm dev          # Vite + CRXJS with hot reload (load dist/ as unpacked)
 pnpm typecheck    # TypeScript 7 (native compiler)
-pnpm lint
+pnpm lint         # Biome: lint and formatting
+pnpm format       # apply Biome's fixes
 pnpm test         # unit + UI tests (Vitest)
-pnpm build && pnpm test:e2e   # real-browser tests (Playwright); set AEGIS_CHROME if Chrome is not on PATH
+pnpm build && pnpm test:extension   # the built extension in a real browser (Playwright)
+pnpm build && pnpm test:e2e         # accessibility of every screen (axe)
+pnpm build && pnpm test:visual      # screenshots against e2e/__screenshots__ (in the Nix shell)
+scripts/check.sh  # all of the above, as CI runs it (without the screenshots)
 pnpm zip          # build and zip dist/ for the Chrome Web Store
 pnpm icons        # re-render icons from scripts/assets/icon.svg
-pnpm assets       # regenerate store screenshots (needs Firefox on PATH, or AEGIS_FIREFOX)
+pnpm assets       # regenerate store screenshots (needs Firefox on PATH or AEGIS_FIREFOX: `nix develop .#full`)
 ```
+
+The browser tests use Playwright's Chromium, which `nix develop` brings; elsewhere run
+`pnpm exec playwright install chromium` once, or set `AEGIS_CHROME` to a Chromium binary.
 
 Stack: TypeScript 7, React 19, Vite 8, CRXJS, Tailwind CSS 4, Radix UI, Vitest, Playwright — Manifest V3.
 Layout: `src/shared` (pure logic: patterns, schedule, schema, crypto), `src/background` (service worker),

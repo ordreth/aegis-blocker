@@ -1,19 +1,14 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ImagePlus, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
 import type { MessageKey } from "@/i18n";
+import { cn } from "@/lib/utils";
 import { pruneMedia, putMedia, validateMedia } from "@/shared/media";
-import {
-  DEFAULT_BLOCK_PAGE,
-  MAX_BUTTONS,
-  sanitizeBlockPage,
-  THEME_COLORS,
-} from "@/shared/schema";
+import { DEFAULT_BLOCK_PAGE, MAX_BUTTONS, sanitizeBlockPage, THEME_COLORS } from "@/shared/schema";
 import type { BlockPageConfig, BlockTheme } from "@/shared/types";
 import { Field, Section, Segmented, ToggleRow } from "./primitives";
 import { useAegis } from "./store";
@@ -29,21 +24,25 @@ function Preview({ config }: { config: BlockPageConfig }) {
   const send = () =>
     frame.current?.contentWindow?.postMessage({ type: "aegis-preview", config, language }, location.origin);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `send` is new on each render; these two are what it posts
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
-      if (e.origin === location.origin && e.source === frame.current?.contentWindow && (e.data as { type?: string })?.type === "aegis-preview-ready") {
+      if (
+        e.origin === location.origin &&
+        e.source === frame.current?.contentWindow &&
+        (e.data as { type?: string })?.type === "aegis-preview-ready"
+      ) {
         ready.current = true;
         send();
       }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config, language]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `send` is new on each render; these two are what it posts
   useEffect(() => {
     if (ready.current) send();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config, language]);
 
   // The block page is laid out for a full window, so it is rendered at 1280x800 and scaled down.
@@ -177,12 +176,25 @@ export function BlockPageEditor() {
 
         <Section title={t("bp_content")}>
           <Field label={t("bp_text_title")}>
-            <Input value={draft.title} maxLength={80} placeholder={t("bp_title_ph")} onChange={(e) => update({ title: e.target.value })} />
+            <Input
+              value={draft.title}
+              maxLength={80}
+              placeholder={t("bp_title_ph")}
+              onChange={(e) => update({ title: e.target.value })}
+            />
           </Field>
           <Field label={t("bp_text_message")}>
-            <Textarea value={draft.message} maxLength={300} placeholder={t("bp_message_ph")} onChange={(e) => update({ message: e.target.value })} />
+            <Textarea
+              value={draft.message}
+              maxLength={300}
+              placeholder={t("bp_message_ph")}
+              onChange={(e) => update({ message: e.target.value })}
+            />
           </Field>
-          <ToggleRow title={t("bp_show_quote")} control={<Switch checked={draft.showQuote} onCheckedChange={(showQuote) => update({ showQuote })} />} />
+          <ToggleRow
+            title={t("bp_show_quote")}
+            control={<Switch checked={draft.showQuote} onCheckedChange={(showQuote) => update({ showQuote })} />}
+          />
           {draft.showQuote && (
             <>
               <Field label={t("bp_quotes")}>
@@ -196,7 +208,12 @@ export function BlockPageEditor() {
                   }}
                 />
               </Field>
-              <ToggleRow title={t("bp_rotate")} control={<Switch checked={draft.rotateQuotes} onCheckedChange={(rotateQuotes) => update({ rotateQuotes })} />} />
+              <ToggleRow
+                title={t("bp_rotate")}
+                control={
+                  <Switch checked={draft.rotateQuotes} onCheckedChange={(rotateQuotes) => update({ rotateQuotes })} />
+                }
+              />
             </>
           )}
         </Section>
@@ -217,7 +234,10 @@ export function BlockPageEditor() {
                       draft.theme === th ? "border-primary ring-primary/40 ring-2" : "hover:bg-accent",
                     )}
                   >
-                    <span className="size-4 rounded-full border" style={{ background: `linear-gradient(135deg, ${c.card} 50%, ${c.accent} 50%)` }} />
+                    <span
+                      className="size-4 rounded-full border"
+                      style={{ background: `linear-gradient(135deg, ${c.card} 50%, ${c.accent} 50%)` }}
+                    />
                     {t(`bp_theme_${th}` as MessageKey)}
                   </button>
                 );
@@ -228,20 +248,52 @@ export function BlockPageEditor() {
             <ColorInput label={t("bp_color_bg")} value={draft.colors.bg} onChange={(v) => setColor("bg", v)} />
             <ColorInput label={t("bp_color_card")} value={draft.colors.card} onChange={(v) => setColor("card", v)} />
             <ColorInput label={t("bp_color_text")} value={draft.colors.text} onChange={(v) => setColor("text", v)} />
-            <ColorInput label={t("bp_color_accent")} value={draft.colors.accent} onChange={(v) => setColor("accent", v)} />
+            <ColorInput
+              label={t("bp_color_accent")}
+              value={draft.colors.accent}
+              onChange={(v) => setColor("accent", v)}
+            />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t("bp_layout")}>
-              <Segmented value={draft.layout} onChange={(layout) => update({ layout })} options={(["card", "center", "split"] as const).map((v) => ({ value: v, label: t(`bp_layout_${v}` as MessageKey) }))} />
+              <Segmented
+                value={draft.layout}
+                onChange={(layout) => update({ layout })}
+                options={(["card", "center", "split"] as const).map((v) => ({
+                  value: v,
+                  label: t(`bp_layout_${v}` as MessageKey),
+                }))}
+              />
             </Field>
             <Field label={t("bp_shape")}>
-              <Segmented value={draft.shape} onChange={(shape) => update({ shape })} options={(["soft", "sharp", "pill"] as const).map((v) => ({ value: v, label: t(`bp_shape_${v}` as MessageKey) }))} />
+              <Segmented
+                value={draft.shape}
+                onChange={(shape) => update({ shape })}
+                options={(["soft", "sharp", "pill"] as const).map((v) => ({
+                  value: v,
+                  label: t(`bp_shape_${v}` as MessageKey),
+                }))}
+              />
             </Field>
             <Field label={t("bp_icon")}>
-              <Segmented value={draft.icon} onChange={(icon) => update({ icon })} options={(["shield", "lock", "flame", "leaf", "eye", "none"] as const).map((v) => ({ value: v, label: t(`bp_icon_${v}` as MessageKey) }))} />
+              <Segmented
+                value={draft.icon}
+                onChange={(icon) => update({ icon })}
+                options={(["shield", "lock", "flame", "leaf", "eye", "none"] as const).map((v) => ({
+                  value: v,
+                  label: t(`bp_icon_${v}` as MessageKey),
+                }))}
+              />
             </Field>
             <Field label={t("bp_font")}>
-              <Segmented value={draft.font} onChange={(font) => update({ font })} options={(["sans", "serif", "mono"] as const).map((v) => ({ value: v, label: t(`bp_font_${v}` as MessageKey) }))} />
+              <Segmented
+                value={draft.font}
+                onChange={(font) => update({ font })}
+                options={(["sans", "serif", "mono"] as const).map((v) => ({
+                  value: v,
+                  label: t(`bp_font_${v}` as MessageKey),
+                }))}
+              />
             </Field>
           </div>
         </Section>
@@ -280,19 +332,40 @@ export function BlockPageEditor() {
           {bg.mediaId && (
             <div className="grid max-w-sm gap-5">
               <Field label={`${t("bp_overlay")}: ${bg.overlay}%`}>
-                <Slider min={0} max={90} value={[bg.overlay]} onValueChange={([v]) => update({ background: { ...bg, overlay: v ?? 0 } })} />
+                <Slider
+                  min={0}
+                  max={90}
+                  value={[bg.overlay]}
+                  onValueChange={([v]) => update({ background: { ...bg, overlay: v ?? 0 } })}
+                />
               </Field>
               <Field label={`${t("bp_blur")}: ${bg.blur}px`}>
-                <Slider min={0} max={24} value={[bg.blur]} onValueChange={([v]) => update({ background: { ...bg, blur: v ?? 0 } })} />
+                <Slider
+                  min={0}
+                  max={24}
+                  value={[bg.blur]}
+                  onValueChange={([v]) => update({ background: { ...bg, blur: v ?? 0 } })}
+                />
               </Field>
             </div>
           )}
         </Section>
 
         <Section title={t("bp_info")}>
-          <ToggleRow title={t("bp_show_url")} control={<Switch checked={draft.showUrl} onCheckedChange={(showUrl) => update({ showUrl })} />} />
-          <ToggleRow title={t("bp_show_rule")} control={<Switch checked={draft.showRule} onCheckedChange={(showRule) => update({ showRule })} />} />
-          <ToggleRow title={t("bp_show_timer")} control={<Switch checked={draft.showLockTimer} onCheckedChange={(showLockTimer) => update({ showLockTimer })} />} />
+          <ToggleRow
+            title={t("bp_show_url")}
+            control={<Switch checked={draft.showUrl} onCheckedChange={(showUrl) => update({ showUrl })} />}
+          />
+          <ToggleRow
+            title={t("bp_show_rule")}
+            control={<Switch checked={draft.showRule} onCheckedChange={(showRule) => update({ showRule })} />}
+          />
+          <ToggleRow
+            title={t("bp_show_timer")}
+            control={
+              <Switch checked={draft.showLockTimer} onCheckedChange={(showLockTimer) => update({ showLockTimer })} />
+            }
+          />
         </Section>
 
         <Section title={t("bp_buttons")} desc={t("bp_buttons_desc")}>
@@ -304,7 +377,9 @@ export function BlockPageEditor() {
                   maxLength={40}
                   placeholder={t("bp_button_label")}
                   value={b.label}
-                  onChange={(e) => update({ buttons: draft.buttons.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })}
+                  onChange={(e) =>
+                    update({ buttons: draft.buttons.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })
+                  }
                 />
                 <Input
                   className="flex-1"
@@ -312,9 +387,16 @@ export function BlockPageEditor() {
                   maxLength={500}
                   placeholder={t("bp_button_url")}
                   value={b.url}
-                  onChange={(e) => update({ buttons: draft.buttons.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)) })}
+                  onChange={(e) =>
+                    update({ buttons: draft.buttons.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)) })
+                  }
                 />
-                <Button variant="ghost" size="icon" aria-label={t("delete")} onClick={() => update({ buttons: draft.buttons.filter((_, j) => j !== i) })}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("delete")}
+                  onClick={() => update({ buttons: draft.buttons.filter((_, j) => j !== i) })}
+                >
                   <Trash2 />
                 </Button>
               </div>
@@ -322,7 +404,11 @@ export function BlockPageEditor() {
           </div>
           {draft.buttons.length < MAX_BUTTONS && (
             <div>
-              <Button variant="outline" size="sm" onClick={() => update({ buttons: [...draft.buttons, { label: "", url: "" }] })}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => update({ buttons: [...draft.buttons, { label: "", url: "" }] })}
+              >
                 <Plus /> {t("bp_add_button")}
               </Button>
             </div>
@@ -332,15 +418,31 @@ export function BlockPageEditor() {
         <Section title={t("bp_redirect")}>
           <ToggleRow
             title={t("bp_redirect_enable")}
-            control={<Switch checked={draft.redirect.enabled} onCheckedChange={(enabled) => update({ redirect: { ...draft.redirect, enabled } })} />}
+            control={
+              <Switch
+                checked={draft.redirect.enabled}
+                onCheckedChange={(enabled) => update({ redirect: { ...draft.redirect, enabled } })}
+              />
+            }
           />
           {draft.redirect.enabled && (
             <div className="grid max-w-md gap-4">
               <Field label={t("bp_redirect_url")}>
-                <Input type="url" maxLength={500} placeholder={t("bp_button_url")} value={draft.redirect.url} onChange={(e) => update({ redirect: { ...draft.redirect, url: e.target.value } })} />
+                <Input
+                  type="url"
+                  maxLength={500}
+                  placeholder={t("bp_button_url")}
+                  value={draft.redirect.url}
+                  onChange={(e) => update({ redirect: { ...draft.redirect, url: e.target.value } })}
+                />
               </Field>
               <Field label={`${t("bp_redirect_delay")}: ${draft.redirect.delaySec}`}>
-                <Slider min={3} max={120} value={[draft.redirect.delaySec]} onValueChange={([v]) => update({ redirect: { ...draft.redirect, delaySec: v ?? 8 } })} />
+                <Slider
+                  min={3}
+                  max={120}
+                  value={[draft.redirect.delaySec]}
+                  onValueChange={([v]) => update({ redirect: { ...draft.redirect, delaySec: v ?? 8 } })}
+                />
               </Field>
             </div>
           )}

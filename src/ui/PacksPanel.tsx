@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PACKS } from "@/shared/packs";
 import type { MessageKey } from "@/i18n";
+import { PACKS } from "@/shared/packs";
 import { Section } from "./primitives";
 import { useAegis } from "./store";
 
@@ -15,7 +15,12 @@ export function PacksPanel() {
             <div className="min-w-0">
               <p className="text-sm font-medium">{t(`pack_${p.id}` as MessageKey)}</p>
               <p className="text-muted-foreground truncate text-xs" title={p.rules.map((r) => r.pattern).join(", ")}>
-                {t("sites", { n: p.rules.length })} · {p.rules.slice(0, 3).map((r) => r.pattern).join(", ")}…
+                {t("sites", { n: p.rules.length })} ·{" "}
+                {p.rules
+                  .slice(0, 3)
+                  .map((r) => r.pattern)
+                  .join(", ")}
+                …
               </p>
             </div>
             <Button

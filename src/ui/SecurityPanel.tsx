@@ -1,10 +1,10 @@
-import { useState, type FormEvent } from "react";
 import { KeyRound, Lock, LogOut, ShieldCheck } from "lucide-react";
+import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatDuration } from "@/i18n";
-import { Badge, Field, Section } from "./primitives";
 import { LockDialog } from "./LockDialog";
+import { Badge, Field, Section } from "./primitives";
 import { RecoveryCodeDialog } from "./RecoveryCodeDialog";
 import { useAegis, useNow } from "./store";
 
@@ -17,7 +17,8 @@ function AbsoluteModeCard() {
       {locked && state?.lockUntil ? (
         <div className="flex flex-wrap items-center gap-3">
           <Badge tone="brand" className="text-xs">
-            <Lock className="size-3" /> {t("lock_active")} · {t("lock_left", { time: formatDuration(state.lockUntil - now, t) })}
+            <Lock className="size-3" /> {t("lock_active")} ·{" "}
+            {t("lock_left", { time: formatDuration(state.lockUntil - now, t) })}
           </Badge>
           <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
             {t("lock_extend")}
@@ -66,21 +67,29 @@ function PasswordCard() {
   };
 
   return (
-    <Section
-      title={enabled ? t("password_on") : t("password_off")}
-      desc={enabled ? undefined : t("password_off_desc")}
-    >
+    <Section title={enabled ? t("password_on") : t("password_off")} desc={enabled ? undefined : t("password_off_desc")}>
       <form onSubmit={enabled ? change : setup} className="grid max-w-sm gap-3">
         {enabled && (
           <Field label={t("current_password")}>
-            <Input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+            <Input
+              type="password"
+              autoComplete="current-password"
+              value={current}
+              onChange={(e) => setCurrent(e.target.value)}
+            />
           </Field>
         )}
         <Field label={t("new_password")} hint={t("err_weak_password")}>
           <Input type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
         </Field>
         <Field label={t("confirm_password")}>
-          <Input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} aria-invalid={mismatch} />
+          <Input
+            type="password"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            aria-invalid={mismatch}
+          />
           {mismatch && <p className="text-xs text-red-400">{t("passwords_mismatch")}</p>}
         </Field>
         <div className="flex flex-wrap gap-2">
@@ -122,7 +131,15 @@ function DisablePassword({ disabled }: { disabled: boolean }) {
         setPw("");
       }}
     >
-      <Input type="password" autoComplete="current-password" className="w-48" placeholder={t("password")} value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
+      <Input
+        type="password"
+        autoComplete="current-password"
+        className="w-48"
+        placeholder={t("password")}
+        value={pw}
+        onChange={(e) => setPw(e.target.value)}
+        autoFocus
+      />
       <Button type="submit" size="sm" variant="destructive" disabled={!pw}>
         <ShieldCheck /> {t("disable_password")}
       </Button>

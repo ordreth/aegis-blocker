@@ -1,5 +1,6 @@
 import { AegisError, type BlockedInfo, type Request, type ResponseMap, type RulePatch } from "@/shared/messages";
 import { dnrFilter, MAX_RULES, normalizeHttpUrl, parseAs, ruleMatches } from "@/shared/patterns";
+import { decide } from "@/shared/schedule";
 import {
   exportRules,
   MAX_LOCK_HOURS,
@@ -11,7 +12,6 @@ import {
   sanitizeRules,
   sanitizeSettings,
 } from "@/shared/schema";
-import { decide } from "@/shared/schedule";
 import type { AppState, BlockPageConfig, Rule, RuleInput, Settings } from "@/shared/types";
 import * as auth from "./auth";
 import { isRegexSupported, syncAll } from "./engine";
@@ -30,23 +30,15 @@ import {
   setSnoozed,
 } from "./state";
 
-type Handler<K extends Request["t"]> = (
-  req: Extract<Request, { t: K }>,
-) => Promise<ResponseMap[K]>;
+type Handler<K extends Request["t"]> = (req: Extract<Request, { t: K }>) => Promise<ResponseMap[K]>;
 
-const isObject = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 async function assertWritable(): Promise<void> {
   await auth.requireUnlocked();
 }
 
-async function validateRule(
-  input: unknown,
-  rules: Rule[],
-  lockedOnlyBlock: boolean,
-  stored = false,
-): Promise<Rule> {
+async function validateRule(input: unknown, rules: Rule[], lockedOnlyBlock: boolean, stored = false): Promise<Rule> {
   if (!isObject(input) || typeof input.pattern !== "string" || typeof input.kind !== "string")
     throw new AegisError("invalid");
   const kind = input.kind as RuleInput["kind"];
@@ -62,8 +54,7 @@ async function validateRule(
   });
   if (!rule) throw new AegisError("invalid");
   if (lockedOnlyBlock && (rule.mode !== "block" || !rule.enabled)) throw new AegisError("locked");
-  if (rule.kind === "regex" && !(await isRegexSupported(dnrFilter(rule))))
-    throw new AegisError("unsupported_regex");
+  if (rule.kind === "regex" && !(await isRegexSupported(dnrFilter(rule)))) throw new AegisError("unsupported_regex");
   return rule;
 }
 
@@ -110,10 +101,8 @@ const table: Table = {
   "auth.login": (r) => auth.login(r.password),
   "auth.logout": async () => (await auth.logout(), null),
   "auth.setup": (r) => withAuth(() => auth.setup(r.password)),
-  "auth.change": (r) =>
-    withAuth(async () => (await auth.change(r.current, r.next), null)),
-  "auth.disable": (r) =>
-    withAuth(async () => (await auth.disable(r.password), null)),
+  "auth.change": (r) => withAuth(async () => (await auth.change(r.current, r.next), null)),
+  "auth.disable": (r) => withAuth(async () => (await auth.disable(r.password), null)),
   "auth.recover": async (r) => (await auth.recover(r.code), null),
 
   "rule.add": (r) =>
@@ -153,7 +142,12 @@ const table: Table = {
       const merged = { ...old, ...patch };
       // Without a new pattern the stored one is kept as it is, not read again as typed text.
       const untouched = patch.pattern === undefined && (patch.kind ?? old.kind) === old.kind;
-      const rule = await validateRule({ ...merged }, rules.filter((x) => x.id !== r.id), false, untouched);
+      const rule = await validateRule(
+        { ...merged },
+        rules.filter((x) => x.id !== r.id),
+        false,
+        untouched,
+      );
       const next: Rule = { ...rule, id: old.id, n: old.n, createdAt: old.createdAt };
       const list = rules.map((x) => (x.id === old.id ? next : x));
       if (sanitizeRules(list).length !== list.length) throw new AegisError("duplicate");
@@ -183,9 +177,18 @@ const table: Table = {
       let added = 0;
       for (const rule of parsed.rules) {
         const key = ruleKey(rule);
-        if (locked && (rule.mode !== "block" || !rule.enabled)) { skipped++; continue; }
-        if (current.length >= MAX_RULES || seen.has(key)) { skipped++; continue; }
-        if (rule.kind === "regex" && !(await isRegexSupported(dnrFilter(rule)))) { skipped++; continue; }
+        if (locked && (rule.mode !== "block" || !rule.enabled)) {
+          skipped++;
+          continue;
+        }
+        if (current.length >= MAX_RULES || seen.has(key)) {
+          skipped++;
+          continue;
+        }
+        if (rule.kind === "regex" && !(await isRegexSupported(dnrFilter(rule)))) {
+          skipped++;
+          continue;
+        }
         seen.add(key);
         current.push({ ...rule, n: next++ });
         added++;
@@ -219,8 +222,7 @@ const table: Table = {
       if (locked) {
         const touchesLocked =
           (patch.lockHours !== undefined && patch.lockHours !== current.lockHours) ||
-          (patch.snooze !== undefined &&
-            JSON.stringify(patch.snooze) !== JSON.stringify(current.snooze));
+          (patch.snooze !== undefined && JSON.stringify(patch.snooze) !== JSON.stringify(current.snooze));
         if (touchesLocked) throw new AegisError("locked");
       }
       const next = sanitizeSettings({

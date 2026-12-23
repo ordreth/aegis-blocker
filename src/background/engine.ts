@@ -1,14 +1,7 @@
 import { dnrFilter } from "@/shared/patterns";
 import { decide, isRuleActive, nextBoundary } from "@/shared/schedule";
 import type { Rule } from "@/shared/types";
-import {
-  getGuard,
-  getLockUntil,
-  getRules,
-  getSnoozed,
-  K,
-  writeGuard,
-} from "./state";
+import { getGuard, getLockUntil, getRules, getSnoozed, K, writeGuard } from "./state";
 
 type DnrRule = chrome.declarativeNetRequest.Rule;
 
@@ -17,12 +10,9 @@ const ALARM_LOCK = "aegis:lock";
 const ALARM_SNOOZE = "aegis:snooze";
 
 export const blockedUrl = (n: number, original?: string) =>
-  chrome.runtime.getURL("blocked.html") +
-  `?r=${n}` +
-  (original ? `#${original}` : "");
+  chrome.runtime.getURL("blocked.html") + `?r=${n}` + (original ? `#${original}` : "");
 
-const appliesToUrl = (r: Rule) =>
-  r.kind === "domain" || r.kind === "path" || r.scopes.includes("url");
+const appliesToUrl = (r: Rule) => r.kind === "domain" || r.kind === "path" || r.scopes.includes("url");
 
 export function buildDnrRules(
   rules: Rule[],
@@ -111,11 +101,7 @@ export async function syncDnr(): Promise<void> {
 }
 
 export async function scheduleAlarms(): Promise<void> {
-  const [rules, lockUntil, snoozed] = await Promise.all([
-    getRules(),
-    getLockUntil(),
-    getSnoozed(),
-  ]);
+  const [rules, lockUntil, snoozed] = await Promise.all([getRules(), getLockUntil(), getSnoozed()]);
   const set = async (name: string, when: number | null | undefined) => {
     if (when) await chrome.alarms.create(name, { when: Math.max(when, Date.now() + 1000) });
     else await chrome.alarms.clear(name);
@@ -126,14 +112,10 @@ export async function scheduleAlarms(): Promise<void> {
   await set(ALARM_SNOOZE, soonest);
 }
 
-export const isAegisAlarm = (name: string) =>
-  [ALARM_BOUNDARY, ALARM_LOCK, ALARM_SNOOZE].includes(name);
+export const isAegisAlarm = (name: string) => [ALARM_BOUNDARY, ALARM_LOCK, ALARM_SNOOZE].includes(name);
 
 /** Redirects an http(s) tab to the block page if the current rules say so. */
-export async function checkTab(
-  tab: Pick<chrome.tabs.Tab, "id" | "url" | "title">,
-  rules?: Rule[],
-): Promise<void> {
+export async function checkTab(tab: Pick<chrome.tabs.Tab, "id" | "url" | "title">, rules?: Rule[]): Promise<void> {
   if (tab.id === undefined || !tab.url || !/^https?:/i.test(tab.url)) return;
   const [all, snoozed] = await Promise.all([rules ?? getRules(), getSnoozed()]);
   const d = decide(all, { url: tab.url, title: tab.title }, Date.now(), new Set(Object.keys(snoozed)));
@@ -147,10 +129,7 @@ export async function checkTab(
 }
 
 export async function sweepTabs(): Promise<void> {
-  const [rules, tabs] = await Promise.all([
-    getRules(),
-    chrome.tabs.query({ url: ["http://*/*", "https://*/*"] }),
-  ]);
+  const [rules, tabs] = await Promise.all([getRules(), chrome.tabs.query({ url: ["http://*/*", "https://*/*"] })]);
   await Promise.all(tabs.map((tab) => checkTab(tab, rules)));
 }
 
@@ -184,19 +163,14 @@ export function syncAll(): Promise<void> {
  * did not come from the service worker is reverted to the last known-good copy.
  */
 export async function enforceGuard(): Promise<boolean> {
-  const [guard, rules, lockUntil] = await Promise.all([
-    getGuard(),
-    getRules(),
-    getLockUntil(),
-  ]);
+  const [guard, rules, lockUntil] = await Promise.all([getGuard(), getRules(), getLockUntil()]);
   const locked = !!guard?.lockUntil && guard.lockUntil > Date.now();
   if (!guard || !locked) {
     const changed = !!guard && JSON.stringify(guard.rules) !== JSON.stringify(rules);
     await writeGuard(rules, lockUntil);
     return changed;
   }
-  if (JSON.stringify(rules) === JSON.stringify(guard.rules) && lockUntil === guard.lockUntil)
-    return false;
+  if (JSON.stringify(rules) === JSON.stringify(guard.rules) && lockUntil === guard.lockUntil) return false;
   // Restore straight into storage: the guard itself must stay untouched.
   await chrome.storage.local.set({
     [K.rules]: guard.rules,

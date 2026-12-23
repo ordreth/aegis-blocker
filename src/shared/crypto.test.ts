@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  createRecord,
-  generateRecoveryCode,
-  normalizeRecoveryCode,
-  safeEqual,
-  verifyRecord,
-} from "./crypto";
+import { createRecord, generateRecoveryCode, normalizeRecoveryCode, safeEqual, verifyRecord } from "./crypto";
 
 describe("password records", () => {
   it("verifies the right password only, with unique salts", async () => {

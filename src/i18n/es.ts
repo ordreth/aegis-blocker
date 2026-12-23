@@ -32,7 +32,8 @@ export const es: Messages = {
   err_invalid: "Ese valor no es válido.",
   err_invalid_host: "Introduce un sitio válido, como reddit.com o reddit.com/r/memes.",
   err_invalid_regex: "Esa expresión regular no es válida.",
-  err_unsafe_regex: "Esa expresión podría bloquear el navegador. Simplifícala (sin repeticiones anidadas, lookahead ni referencias).",
+  err_unsafe_regex:
+    "Esa expresión podría bloquear el navegador. Simplifícala (sin repeticiones anidadas, lookahead ni referencias).",
   err_too_broad: "Esa regla bloquearía casi todo. Sé más específico.",
   err_too_long: "Demasiado largo.",
   err_empty: "Escribe algo para bloquear.",
@@ -58,7 +59,8 @@ export const es: Messages = {
   kind_path_hint: "Solo esa ruta, p. ej. reddit.com/r/memes",
   kind_keyword_hint: "Cualquier dirección (o título) que contenga la palabra",
   kind_regex_hint: "Patrón avanzado, p. ej. /(shorts|reels)/",
-  probe_note: "Los sitios web pueden averiguar qué palabras bloqueas probando suposiciones. Para algo privado, bloquea el sitio o la página.",
+  probe_note:
+    "Los sitios web pueden averiguar qué palabras bloqueas probando suposiciones. Para algo privado, bloquea el sitio o la página.",
   mode_block: "Bloquear",
   mode_allow: "Permitir siempre",
   mode_allow_hint: "Las reglas de permiso anulan las de bloqueo",
@@ -97,7 +99,8 @@ export const es: Messages = {
   quick_block_desc: "Estás en este sitio ahora mismo.",
   quick_page: "Bloquear solo esta sección",
   allow_note_title: "Consejo",
-  allow_note: "Una regla “Permitir siempre” gana a las de bloqueo: puedes bloquear reddit.com y permitir reddit.com/r/programming.",
+  allow_note:
+    "Una regla “Permitir siempre” gana a las de bloqueo: puedes bloquear reddit.com y permitir reddit.com/r/programming.",
   days_0: "Dom",
   days_1: "Lun",
   days_2: "Mar",
@@ -120,14 +123,17 @@ export const es: Messages = {
   pack_added: "{n} reglas añadidas.",
 
   lock_title: "Modo Absoluto",
-  lock_desc: "Un bloqueo temporizado: aún puedes añadir bloqueos, pero nada se puede quitar, pausar ni debilitar hasta que termine.",
+  lock_desc:
+    "Un bloqueo temporizado: aún puedes añadir bloqueos, pero nada se puede quitar, pausar ni debilitar hasta que termine.",
   lock_active: "El Modo Absoluto está activo",
   lock_left: "Quedan {time}",
   lock_enable: "Activar Modo Absoluto",
   lock_extend: "Ampliar bloqueo",
   lock_confirm_title: "¿Activar el Modo Absoluto?",
-  lock_confirm_desc: "Durante los próximos {duration} no podrás quitar, editar ni pausar reglas, cambiar los ajustes del bloqueo ni usar el código de recuperación. No se puede deshacer.",
-  lock_note: "Consejo: activa “Permitir en modo incógnito” para Aegis en chrome://extensions y cubrir también las ventanas privadas. Ninguna extensión puede impedir que se desactive o se elimine.",
+  lock_confirm_desc:
+    "Durante los próximos {duration} no podrás quitar, editar ni pausar reglas, cambiar los ajustes del bloqueo ni usar el código de recuperación. No se puede deshacer.",
+  lock_note:
+    "Consejo: activa “Permitir en modo incógnito” para Aegis en chrome://extensions y cubrir también las ventanas privadas. Ninguna extensión puede impedir que se desactive o se elimine.",
   lock_duration: "Duración del bloqueo",
   lock_confirm: "Bloquear {duration}",
   unit_m: "min",
@@ -152,7 +158,8 @@ export const es: Messages = {
   recovery_saved_desc: "Es la única forma de quitar la contraseña si la olvidas. Aegis no puede mostrarlo otra vez.",
   recovery_saved_check: "He guardado mi código de recuperación en un lugar seguro",
   upgrade_title: "Mejora de seguridad",
-  upgrade_desc: "Tu contraseña ahora está protegida con un algoritmo más fuerte. Aquí tienes un nuevo código de recuperación: el anterior ya no funciona.",
+  upgrade_desc:
+    "Tu contraseña ahora está protegida con un algoritmo más fuerte. Aquí tienes un nuevo código de recuperación: el anterior ya no funciona.",
   current_password: "Contraseña actual",
   change_password: "Cambiar contraseña",
   disable_password: "Quitar contraseña",
@@ -174,7 +181,8 @@ export const es: Messages = {
   confirm_delete_desc: "Pregunta antes de quitar una regla.",
   lock_hours: "Duración predeterminada del bloqueo",
   snooze_title: "Pausa consciente",
-  snooze_desc: "Permite que la pantalla de bloqueo ofrezca una pausa breve y deliberada. Desactivada durante el Modo Absoluto.",
+  snooze_desc:
+    "Permite que la pantalla de bloqueo ofrezca una pausa breve y deliberada. Desactivada durante el Modo Absoluto.",
   snooze_enable: "Ofrecer desbloqueo temporal",
   snooze_wait: "Espera antes de que aparezca (segundos)",
   snooze_minutes: "Desbloquear durante (minutos)",
@@ -253,13 +261,16 @@ export const es: Messages = {
 
   about_title: "Acerca de",
   about_privacy_title: "Privado por diseño",
-  about_privacy: "Aegis no tiene servidor, analíticas ni código remoto. Sus páginas ni siquiera pueden hacer peticiones de red, y todo lo que configuras vive solo en este navegador.",
+  about_privacy:
+    "Aegis no tiene servidor, analíticas ni código remoto. Sus páginas ni siquiera pueden hacer peticiones de red, y todo lo que configuras vive solo en este navegador.",
   about_limits_title: "Lo que Aegis no puede hacer",
-  about_limits: "Aegis es una herramienta de autocontrol, no un candado contra un dueño decidido: cualquiera puede desactivar o quitar una extensión desde chrome://extensions. El Modo Absoluto frena las decisiones impulsivas, no el sabotaje.",
+  about_limits:
+    "Aegis es una herramienta de autocontrol, no un candado contra un dueño decidido: cualquiera puede desactivar o quitar una extensión desde chrome://extensions. El Modo Absoluto frena las decisiones impulsivas, no el sabotaje.",
   about_version: "Versión {v}",
   about_source: "Código abierto",
   about_feedback_title: "Comentarios",
-  about_feedback: "Las apps de Ordreth están hechas para nuestro propio uso y se comparten tal como son: sin hoja de ruta y sin fechas prometidas. Los comentarios y los informes de problemas van a contact@ordreth.com; leemos todos los mensajes y corregimos lo que podemos.",
+  about_feedback:
+    "Las apps de Ordreth están hechas para nuestro propio uso y se comparten tal como son: sin hoja de ruta y sin fechas prometidas. Los comentarios y los informes de problemas van a contact@ordreth.com; leemos todos los mensajes y corregimos lo que podemos.",
   about_feedback_email: "Escribir a contact@ordreth.com",
   about_feedback_issue: "Informar de un problema en GitHub",
   about_website: "Sitio web",

@@ -9,7 +9,6 @@ const rule = (kind: RuleKind, pattern: string, n = 1): Rule => {
   return r;
 };
 
-
 describe("address variants a site still answers to", () => {
   it("a trailing dot on the host does not escape domain and path rules", () => {
     const d = rule("domain", "example.com");

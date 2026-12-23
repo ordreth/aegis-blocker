@@ -8,14 +8,28 @@ const RIVETS = Array.from({ length: 18 }, (_, i) => {
 const INK = "#1d1612";
 
 export function Logo({ size = 28, className }: { size?: number; className?: string }) {
-  const common = { width: size, height: size, viewBox: "0 0 128 128", role: "img", "aria-label": "Aegis", className } as const;
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 128 128",
+    role: "img",
+    "aria-label": "Aegis",
+    className,
+  } as const;
 
   if (size < 40) {
     return (
+      // biome-ignore lint/a11y/noSvgWithoutTitle: `common` names it (role="img" and aria-label)
       <svg {...common}>
         <circle cx="64" cy="64" r="62" fill={INK} />
         <circle cx="64" cy="64" r="51" fill="#d4653a" />
-        <path d="M12 64C30 34 98 34 116 64 98 94 30 94 12 64Z" fill="#f6ead0" stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path
+          d="M12 64C30 34 98 34 116 64 98 94 30 94 12 64Z"
+          fill="#f6ead0"
+          stroke={INK}
+          strokeWidth="9"
+          strokeLinejoin="round"
+        />
         <circle cx="64" cy="64" r="21" fill="#e9ab3a" />
         <ellipse cx="64" cy="64" rx="6" ry="20" fill={INK} />
       </svg>
@@ -23,6 +37,7 @@ export function Logo({ size = 28, className }: { size?: number; className?: stri
   }
 
   return (
+    // biome-ignore lint/a11y/noSvgWithoutTitle: `common` names it (role="img" and aria-label)
     <svg {...common}>
       <circle cx="64" cy="64" r="60" fill={INK} />
       <g fill="#d9a35a">
@@ -47,7 +62,13 @@ export function Logo({ size = 28, className }: { size?: number; className?: stri
           <ellipse cx="33.5" cy="42.5" rx="2.8" ry="4" transform="rotate(-38 33.5 42.5)" />
           <ellipse cx="94.5" cy="42.5" rx="2.8" ry="4" transform="rotate(38 94.5 42.5)" />
         </g>
-        <path d="M28 66C43 46 85 46 100 66 85 86 43 86 28 66Z" fill="#f3e5c8" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+        <path
+          d="M28 66C43 46 85 46 100 66 85 86 43 86 28 66Z"
+          fill="#f3e5c8"
+          stroke={INK}
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
         <circle cx="64" cy="66" r="14" fill="#e3a63c" />
         <ellipse cx="64" cy="66" rx="3.6" ry="13" fill={INK} />
       </g>
